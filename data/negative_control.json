@@ -1,0 +1,147 @@
+{
+  "config": {
+    "ref": null,
+    "alt": null,
+    "D": 128,
+    "noise_levels": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8
+    ],
+    "seed": 0,
+    "out": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/papers/publication/platonic_rotation/data/negative_control.json"
+  },
+  "ref": "gemini-embedding-001",
+  "alt": "openai-text-embedding-3-large",
+  "rotation_recovery": {
+    "held_top1": 0.9933333333333333,
+    "held_mrr10": 0.9966666666666667,
+    "held_max_dist": 0.29346208472268515,
+    "recovery_residual": 1.4112660175500331
+  },
+  "noise_sweep": [
+    {
+      "eps": 0.0,
+      "audit": {
+        "n": 600,
+        "xspace_diag_cos": 0.6197728568433748,
+        "xspace_top1": 0.9933333333333333,
+        "xspace_mrr10": 0.9966666666666667,
+        "xspace_residual": 0.07707820107249694,
+        "mknn_at_10": 0.49483333333333335,
+        "corr_angle_ref_alt": 0.6767183095225268,
+        "corr_angle_ref_aligned": 0.6767183095225267,
+        "corr_curv_ref_alt": 0.8743499831940645,
+        "corr_curv_ref_aligned": 0.8743499831940648,
+        "corr_pas_ref_alt": 0.6932171671695687,
+        "corr_pas_ref_aligned": 0.6932171671695684,
+        "corr_dist_ref_alt": 0.4974947157129862,
+        "corr_dist_ref_aligned": 0.49749471571298604,
+        "max_distortion": 0.29346208472268515
+      }
+    },
+    {
+      "eps": 0.05,
+      "audit": {
+        "n": 600,
+        "xspace_diag_cos": 0.5314329288645553,
+        "xspace_top1": 0.9583333333333334,
+        "xspace_mrr10": 0.9780555555555556,
+        "xspace_residual": 0.08556494875380523,
+        "mknn_at_10": 0.3955,
+        "corr_angle_ref_alt": 0.6032130531686681,
+        "corr_angle_ref_aligned": 0.6032130531686679,
+        "corr_curv_ref_alt": 0.8299004875446401,
+        "corr_curv_ref_aligned": 0.8299004875446402,
+        "corr_pas_ref_alt": 0.6073094504773183,
+        "corr_pas_ref_aligned": 0.6073094504773187,
+        "corr_dist_ref_alt": 0.37135199669075725,
+        "corr_dist_ref_aligned": 0.37135199669075736,
+        "max_distortion": 0.34426159399134176
+      }
+    },
+    {
+      "eps": 0.1,
+      "audit": {
+        "n": 600,
+        "xspace_diag_cos": 0.3812354984003036,
+        "xspace_top1": 0.83,
+        "xspace_mrr10": 0.8942142857142857,
+        "xspace_residual": 0.098326981578025,
+        "mknn_at_10": 0.19433333333333333,
+        "corr_angle_ref_alt": 0.5154098926238373,
+        "corr_angle_ref_aligned": 0.5154098926238371,
+        "corr_curv_ref_alt": 0.7795127206439961,
+        "corr_curv_ref_aligned": 0.7795127206439962,
+        "corr_pas_ref_alt": 0.5417230563668327,
+        "corr_pas_ref_aligned": 0.5417230563668328,
+        "corr_dist_ref_alt": 0.21581394670760418,
+        "corr_dist_ref_aligned": 0.21581394670760418,
+        "max_distortion": 0.4098402683170864
+      }
+    },
+    {
+      "eps": 0.2,
+      "audit": {
+        "n": 600,
+        "xspace_diag_cos": 0.18357680328226308,
+        "xspace_top1": 0.16333333333333333,
+        "xspace_mrr10": 0.2587533068783069,
+        "xspace_residual": 0.11294517438768525,
+        "mknn_at_10": 0.042833333333333334,
+        "corr_angle_ref_alt": 0.3731466950787709,
+        "corr_angle_ref_aligned": 0.37314669507877085,
+        "corr_curv_ref_alt": 0.7326388692627717,
+        "corr_curv_ref_aligned": 0.7326388692627719,
+        "corr_pas_ref_alt": 0.3888957321470368,
+        "corr_pas_ref_aligned": 0.3888957321470367,
+        "corr_dist_ref_alt": 0.07893871001650218,
+        "corr_dist_ref_aligned": 0.07893871001650218,
+        "max_distortion": 0.6476571738453949
+      }
+    },
+    {
+      "eps": 0.4,
+      "audit": {
+        "n": 600,
+        "xspace_diag_cos": 0.055632548213274166,
+        "xspace_top1": 0.016666666666666666,
+        "xspace_mrr10": 0.03117261904761905,
+        "xspace_residual": 0.12147321269694643,
+        "mknn_at_10": 0.021833333333333333,
+        "corr_angle_ref_alt": 0.37194111886145687,
+        "corr_angle_ref_aligned": 0.3719411188614569,
+        "corr_curv_ref_alt": 0.7054351300574381,
+        "corr_curv_ref_aligned": 0.7054351300574381,
+        "corr_pas_ref_alt": 0.20058006021691244,
+        "corr_pas_ref_aligned": 0.2005800602169127,
+        "corr_dist_ref_alt": 0.02195890058586028,
+        "corr_dist_ref_aligned": 0.02195890058586029,
+        "max_distortion": 0.645343221534538
+      }
+    },
+    {
+      "eps": 0.8,
+      "audit": {
+        "n": 600,
+        "xspace_diag_cos": 0.01728267251366951,
+        "xspace_top1": 0.0016666666666666668,
+        "xspace_mrr10": 0.006457010582010582,
+        "xspace_residual": 0.12391512502807679,
+        "mknn_at_10": 0.017166666666666667,
+        "corr_angle_ref_alt": 0.31447097801780305,
+        "corr_angle_ref_aligned": 0.31447097801780294,
+        "corr_curv_ref_alt": 0.6931404515454148,
+        "corr_curv_ref_aligned": 0.693140451545415,
+        "corr_pas_ref_alt": 0.2555870162678446,
+        "corr_pas_ref_aligned": 0.25558701626784464,
+        "corr_dist_ref_alt": 0.004633508223831515,
+        "corr_dist_ref_aligned": 0.004633508223831506,
+        "max_distortion": 0.6616058610191002
+      }
+    }
+  ]
+}

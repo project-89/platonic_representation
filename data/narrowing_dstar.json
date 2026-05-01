@@ -1,0 +1,189 @@
+{
+  "config": {
+    "ref": null,
+    "alt": null,
+    "metric": "xspace_top1",
+    "tol": 0.005,
+    "low": 20,
+    "high": 400,
+    "n_held": 600,
+    "seeds": 5,
+    "sat_D": 768,
+    "out": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/papers/publication/platonic_rotation/data/narrowing_dstar.json"
+  },
+  "ref": "gemini-embedding-001",
+  "alt": "openai-text-embedding-3-large",
+  "sat_D": 768,
+  "sat_score": 0.9956666666666667,
+  "sat_std": 0.002260776661041743,
+  "tol": 0.005,
+  "metric": "xspace_top1",
+  "trajectory": [
+    {
+      "D": 20,
+      "step": "bracket_low",
+      "score": 0.6606666666666667,
+      "gap": 0.33499999999999996,
+      "saturated": false,
+      "stds": {
+        "xspace_top1": 0.01799999999999999,
+        "xspace_mrr10": 0.013415279677888903,
+        "mknn_at_10": 0.0060951711305845205,
+        "max_distortion": 0.028146901454237545
+      }
+    },
+    {
+      "D": 400,
+      "step": "bracket_high",
+      "score": 0.9993333333333332,
+      "gap": -0.003666666666666485,
+      "saturated": true,
+      "stds": {
+        "xspace_top1": 0.0008164965809277449,
+        "xspace_mrr10": 0.00040824829046387246,
+        "mknn_at_10": 0.0063280679867116245,
+        "max_distortion": 0.020974330873412585
+      }
+    },
+    {
+      "iter": 1,
+      "D": 210,
+      "step": "bisect",
+      "score": 0.9983333333333333,
+      "gap": -0.002666666666666595,
+      "saturated": true,
+      "decision": "saturated \u2192 search lower",
+      "stds": {
+        "xspace_top1": 0.0018257418583505554,
+        "xspace_mrr10": 0.0009128709291752573,
+        "mknn_at_10": 0.005391969337202644,
+        "max_distortion": 0.04019723768703572
+      }
+    },
+    {
+      "iter": 2,
+      "D": 115,
+      "step": "bisect",
+      "score": 0.9933333333333334,
+      "gap": 0.0023333333333332984,
+      "saturated": true,
+      "decision": "saturated \u2192 search lower",
+      "stds": {
+        "xspace_top1": 0.0039440531887330555,
+        "xspace_mrr10": 0.002287917809108278,
+        "mknn_at_10": 0.007027722880769351,
+        "max_distortion": 0.007856887903364267
+      }
+    },
+    {
+      "iter": 3,
+      "D": 67,
+      "step": "bisect",
+      "score": 0.9486666666666667,
+      "gap": 0.04700000000000004,
+      "saturated": false,
+      "decision": "below sat \u2192 search higher",
+      "stds": {
+        "xspace_top1": 0.006944222218666582,
+        "xspace_mrr10": 0.003428037887563831,
+        "mknn_at_10": 0.0103083569118566,
+        "max_distortion": 0.013718781330799191
+      }
+    },
+    {
+      "iter": 4,
+      "D": 91,
+      "step": "bisect",
+      "score": 0.9786666666666666,
+      "gap": 0.017000000000000126,
+      "saturated": false,
+      "decision": "below sat \u2192 search higher",
+      "stds": {
+        "xspace_top1": 0.005312459150169716,
+        "xspace_mrr10": 0.002543728671764283,
+        "mknn_at_10": 0.010736955910416249,
+        "max_distortion": 0.020719760975629883
+      }
+    },
+    {
+      "iter": 5,
+      "D": 103,
+      "step": "bisect",
+      "score": 0.9843333333333332,
+      "gap": 0.011333333333333528,
+      "saturated": false,
+      "decision": "below sat \u2192 search higher",
+      "stds": {
+        "xspace_top1": 0.0027080128015453146,
+        "xspace_mrr10": 0.0015255033575273618,
+        "mknn_at_10": 0.009648028008066975,
+        "max_distortion": 0.007827626201205584
+      }
+    },
+    {
+      "iter": 6,
+      "D": 109,
+      "step": "bisect",
+      "score": 0.9916666666666666,
+      "gap": 0.004000000000000115,
+      "saturated": true,
+      "decision": "saturated \u2192 search lower",
+      "stds": {
+        "xspace_top1": 0.004216370213557831,
+        "xspace_mrr10": 0.00217590622528516,
+        "mknn_at_10": 0.0057102247474742325,
+        "max_distortion": 0.011607556935418022
+      }
+    },
+    {
+      "iter": 7,
+      "D": 106,
+      "step": "bisect",
+      "score": 0.9886666666666667,
+      "gap": 0.007000000000000006,
+      "saturated": false,
+      "decision": "below sat \u2192 search higher",
+      "stds": {
+        "xspace_top1": 0.006359594676112953,
+        "xspace_mrr10": 0.003287180487219369,
+        "mknn_at_10": 0.007310570733153802,
+        "max_distortion": 0.009777072987766054
+      }
+    },
+    {
+      "iter": 8,
+      "D": 107,
+      "step": "bisect",
+      "score": 0.9906666666666666,
+      "gap": 0.0050000000000001155,
+      "saturated": false,
+      "decision": "below sat \u2192 search higher",
+      "stds": {
+        "xspace_top1": 0.0035901098714230073,
+        "xspace_mrr10": 0.001961040288302588,
+        "mknn_at_10": 0.007041622287828623,
+        "max_distortion": 0.01601808001820612
+      }
+    },
+    {
+      "iter": 9,
+      "D": 108,
+      "step": "bisect",
+      "score": 0.9893333333333334,
+      "gap": 0.006333333333333302,
+      "saturated": false,
+      "decision": "below sat \u2192 search higher",
+      "stds": {
+        "xspace_top1": 0.003741657386773929,
+        "xspace_mrr10": 0.0020853693754581855,
+        "mknn_at_10": 0.0077090134835067535,
+        "max_distortion": 0.01329861509724031
+      }
+    }
+  ],
+  "D_star": 109,
+  "interval": {
+    "D_below_sat": 108,
+    "D_at_sat": 109
+  }
+}

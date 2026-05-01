@@ -1,0 +1,15 @@
+{
+  "block_size": 200,
+  "domains": [
+    "astronomy",
+    "neuroscience",
+    "thermodynamics",
+    "optics",
+    "molecular_biology",
+    "cryptography",
+    "compilers",
+    "nlp",
+    "statistics",
+    "mathematics"
+  ]
+}

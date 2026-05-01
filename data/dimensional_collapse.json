@@ -1,0 +1,863 @@
+{
+  "config": {
+    "ref": null,
+    "alt": null,
+    "Ds": [
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200,
+      300,
+      500,
+      768
+    ],
+    "train_frac": 0.7,
+    "seed": 0,
+    "lohe_steps": 300,
+    "lohe_K": 1.25,
+    "lohe_pas_floor": 0.7,
+    "out": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/papers/publication/platonic_rotation/data/dimensional_collapse.json"
+  },
+  "ref": "gemini-embedding-001",
+  "alt": "openai-text-embedding-3-large",
+  "split": {
+    "n_train": 1400,
+    "n_held": 600,
+    "seed": 0
+  },
+  "rows": [
+    {
+      "D": 2,
+      "var_captured_ref": 0.05540853875847161,
+      "var_captured_alt": 0.05528903140239782,
+      "procrustes": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.12758139647475492,
+          "xspace_top1": 0.0007142857142857143,
+          "xspace_mrr10": 0.0017162698412698412,
+          "xspace_residual": 0.9340335119926078,
+          "mknn_at_10": 0.0375,
+          "corr_angle_ref_alt": 0.6995617482072771,
+          "corr_angle_ref_aligned": 0.6995617482072769,
+          "corr_curv_ref_alt": 0.7169462299431041,
+          "corr_curv_ref_aligned": 0.7169462299431042,
+          "corr_pas_ref_alt": 0.5777615535047428,
+          "corr_pas_ref_aligned": 0.5777615535047428,
+          "corr_dist_ref_alt": 0.6911823318537849,
+          "corr_dist_ref_aligned": 0.6911823318537847,
+          "max_distortion": 0.999964081940352
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.1150530769898649,
+          "xspace_top1": 0.0033333333333333335,
+          "xspace_mrr10": 0.007647486772486773,
+          "xspace_residual": 0.9407161745235035,
+          "mknn_at_10": 0.0865,
+          "corr_angle_ref_alt": 0.6776119293003953,
+          "corr_angle_ref_aligned": 0.6776119293003952,
+          "corr_curv_ref_alt": 0.7371429619168561,
+          "corr_curv_ref_aligned": 0.7371429619168561,
+          "corr_pas_ref_alt": 0.6708538292166172,
+          "corr_pas_ref_aligned": 0.6708538292166174,
+          "corr_dist_ref_alt": 0.6818334515506315,
+          "corr_dist_ref_aligned": 0.6818334515506315,
+          "max_distortion": 0.9999618435762333
+        }
+      },
+      "lohe": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.12758139647475492,
+          "xspace_top1": 0.0007142857142857143,
+          "xspace_mrr10": 0.0017162698412698412,
+          "xspace_residual": 0.9340335119926078,
+          "mknn_at_10": 0.0375,
+          "corr_angle_ref_alt": 0.6995617482072771,
+          "corr_angle_ref_aligned": 0.699561748207277,
+          "corr_curv_ref_alt": 0.7169462299431041,
+          "corr_curv_ref_aligned": 0.7169462299431042,
+          "corr_pas_ref_alt": 0.5777615535047428,
+          "corr_pas_ref_aligned": 0.5777615535047428,
+          "corr_dist_ref_alt": 0.6911823318537849,
+          "corr_dist_ref_aligned": 0.6911823318537847,
+          "max_distortion": 0.999964081940352
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.1150530769898649,
+          "xspace_top1": 0.0033333333333333335,
+          "xspace_mrr10": 0.007647486772486773,
+          "xspace_residual": 0.9407161745235035,
+          "mknn_at_10": 0.0865,
+          "corr_angle_ref_alt": 0.6776119293003953,
+          "corr_angle_ref_aligned": 0.6776119293003952,
+          "corr_curv_ref_alt": 0.7371429619168561,
+          "corr_curv_ref_aligned": 0.737142961916856,
+          "corr_pas_ref_alt": 0.6708538292166172,
+          "corr_pas_ref_aligned": 0.6708538292166172,
+          "corr_dist_ref_alt": 0.6818334515506315,
+          "corr_dist_ref_aligned": 0.6818334515506314,
+          "max_distortion": 0.9999618435762333
+        },
+        "telemetry": {
+          "steps_accepted": 0,
+          "backtracks": 5,
+          "final_energy": 1.5845455388565315e-05,
+          "final_pas": 0.07059394627384406
+        }
+      }
+    },
+    {
+      "D": 5,
+      "var_captured_ref": 0.10894880100472926,
+      "var_captured_alt": 0.10850488354135167,
+      "procrustes": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.6325281341509038,
+          "xspace_top1": 0.03857142857142857,
+          "xspace_mrr10": 0.07144387755102041,
+          "xspace_residual": 0.38339111301598844,
+          "mknn_at_10": 0.2862142857142857,
+          "corr_angle_ref_alt": 0.8828068103268363,
+          "corr_angle_ref_aligned": 0.8828068103268362,
+          "corr_curv_ref_alt": 0.8547159339865495,
+          "corr_curv_ref_aligned": 0.8547159339865495,
+          "corr_pas_ref_alt": 0.8824194313545707,
+          "corr_pas_ref_aligned": 0.8824194313545706,
+          "corr_dist_ref_alt": 0.890527180186578,
+          "corr_dist_ref_aligned": 0.8905271801865778,
+          "max_distortion": 0.670943215664524
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.6323643888313495,
+          "xspace_top1": 0.065,
+          "xspace_mrr10": 0.13468121693121693,
+          "xspace_residual": 0.38347652296778245,
+          "mknn_at_10": 0.43916666666666665,
+          "corr_angle_ref_alt": 0.8729786412271788,
+          "corr_angle_ref_aligned": 0.8729786412271788,
+          "corr_curv_ref_alt": 0.8754204231689837,
+          "corr_curv_ref_aligned": 0.8754204231689837,
+          "corr_pas_ref_alt": 0.9053583503290474,
+          "corr_pas_ref_aligned": 0.9053583503290475,
+          "corr_dist_ref_alt": 0.8917894867346764,
+          "corr_dist_ref_aligned": 0.8917894867346762,
+          "max_distortion": 0.5790986650136246
+        }
+      },
+      "lohe": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.6325281341509039,
+          "xspace_top1": 0.03857142857142857,
+          "xspace_mrr10": 0.07144387755102041,
+          "xspace_residual": 0.38339111301598844,
+          "mknn_at_10": 0.2862142857142857,
+          "corr_angle_ref_alt": 0.8828068103268363,
+          "corr_angle_ref_aligned": 0.8828068103268363,
+          "corr_curv_ref_alt": 0.8547159339865495,
+          "corr_curv_ref_aligned": 0.8547159339865497,
+          "corr_pas_ref_alt": 0.8824194313545707,
+          "corr_pas_ref_aligned": 0.8824194313545705,
+          "corr_dist_ref_alt": 0.890527180186578,
+          "corr_dist_ref_aligned": 0.8905271801865782,
+          "max_distortion": 0.6709432156645238
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.6323643888313497,
+          "xspace_top1": 0.065,
+          "xspace_mrr10": 0.13468121693121693,
+          "xspace_residual": 0.38347652296778234,
+          "mknn_at_10": 0.43916666666666665,
+          "corr_angle_ref_alt": 0.8729786412271788,
+          "corr_angle_ref_aligned": 0.8729786412271788,
+          "corr_curv_ref_alt": 0.8754204231689837,
+          "corr_curv_ref_aligned": 0.8754204231689837,
+          "corr_pas_ref_alt": 0.9053583503290474,
+          "corr_pas_ref_aligned": 0.9053583503290475,
+          "corr_dist_ref_alt": 0.8917894867346764,
+          "corr_dist_ref_aligned": 0.8917894867346764,
+          "max_distortion": 0.5790986650136243
+        },
+        "telemetry": {
+          "steps_accepted": 0,
+          "backtracks": 5,
+          "final_energy": 0.04683698863906555,
+          "final_pas": 0.02838978430615403
+        }
+      }
+    },
+    {
+      "D": 10,
+      "var_captured_ref": 0.16910641610549637,
+      "var_captured_alt": 0.1717447666709526,
+      "procrustes": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.7537081561570791,
+          "xspace_top1": 0.15357142857142858,
+          "xspace_mrr10": 0.2560527210884354,
+          "xspace_residual": 0.2219422635925483,
+          "mknn_at_10": 0.39042857142857146,
+          "corr_angle_ref_alt": 0.8086327275116911,
+          "corr_angle_ref_aligned": 0.8086327275116911,
+          "corr_curv_ref_alt": 0.8056840730920917,
+          "corr_curv_ref_aligned": 0.8056840730920916,
+          "corr_pas_ref_alt": 0.7674355801173871,
+          "corr_pas_ref_aligned": 0.7674355801173871,
+          "corr_dist_ref_alt": 0.7769277046132297,
+          "corr_dist_ref_aligned": 0.7769277046132297,
+          "max_distortion": 0.5698045501994164
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.7589331287446697,
+          "xspace_top1": 0.23666666666666666,
+          "xspace_mrr10": 0.3730231481481482,
+          "xspace_residual": 0.21957543999970947,
+          "mknn_at_10": 0.5415,
+          "corr_angle_ref_alt": 0.7999973324084736,
+          "corr_angle_ref_aligned": 0.7999973324084736,
+          "corr_curv_ref_alt": 0.8379885969153588,
+          "corr_curv_ref_aligned": 0.8379885969153585,
+          "corr_pas_ref_alt": 0.7966558736001741,
+          "corr_pas_ref_aligned": 0.796655873600174,
+          "corr_dist_ref_alt": 0.7749022757383877,
+          "corr_dist_ref_aligned": 0.7749022757383877,
+          "max_distortion": 0.6150536705419586
+        }
+      },
+      "lohe": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.7537081561570791,
+          "xspace_top1": 0.15357142857142858,
+          "xspace_mrr10": 0.2560527210884354,
+          "xspace_residual": 0.2219422635925483,
+          "mknn_at_10": 0.39042857142857146,
+          "corr_angle_ref_alt": 0.8086327275116911,
+          "corr_angle_ref_aligned": 0.808632727511691,
+          "corr_curv_ref_alt": 0.8056840730920917,
+          "corr_curv_ref_aligned": 0.8056840730920916,
+          "corr_pas_ref_alt": 0.7674355801173871,
+          "corr_pas_ref_aligned": 0.7674355801173869,
+          "corr_dist_ref_alt": 0.7769277046132297,
+          "corr_dist_ref_aligned": 0.7769277046132297,
+          "max_distortion": 0.5698045501994167
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.7589331287446699,
+          "xspace_top1": 0.23666666666666666,
+          "xspace_mrr10": 0.3730231481481482,
+          "xspace_residual": 0.21957543999970947,
+          "mknn_at_10": 0.5415,
+          "corr_angle_ref_alt": 0.7999973324084736,
+          "corr_angle_ref_aligned": 0.7999973324084734,
+          "corr_curv_ref_alt": 0.8379885969153588,
+          "corr_curv_ref_aligned": 0.8379885969153587,
+          "corr_pas_ref_alt": 0.7966558736001741,
+          "corr_pas_ref_aligned": 0.796655873600174,
+          "corr_dist_ref_alt": 0.7749022757383877,
+          "corr_dist_ref_aligned": 0.7749022757383877,
+          "max_distortion": 0.6150536705419586
+        },
+        "telemetry": {
+          "steps_accepted": 0,
+          "backtracks": 5,
+          "final_energy": 0.18518100068718873,
+          "final_pas": 0.026900095283126698
+        }
+      }
+    },
+    {
+      "D": 20,
+      "var_captured_ref": 0.2568612571997565,
+      "var_captured_alt": 0.2626800509758892,
+      "procrustes": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.8348388027424757,
+          "xspace_top1": 0.5307142857142857,
+          "xspace_mrr10": 0.6568018707482993,
+          "xspace_residual": 0.12851505563844431,
+          "mknn_at_10": 0.4911428571428571,
+          "corr_angle_ref_alt": 0.7980080342936153,
+          "corr_angle_ref_aligned": 0.7980080342936153,
+          "corr_curv_ref_alt": 0.8173792413563619,
+          "corr_curv_ref_aligned": 0.8173792413563618,
+          "corr_pas_ref_alt": 0.7820253309972239,
+          "corr_pas_ref_aligned": 0.7820253309972238,
+          "corr_dist_ref_alt": 0.7595788877732468,
+          "corr_dist_ref_aligned": 0.7595788877732467,
+          "max_distortion": 0.496006602462772
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.83639179170743,
+          "xspace_top1": 0.6716666666666666,
+          "xspace_mrr10": 0.7848564814814815,
+          "xspace_residual": 0.12790942353578563,
+          "mknn_at_10": 0.6366666666666666,
+          "corr_angle_ref_alt": 0.7903742039451526,
+          "corr_angle_ref_aligned": 0.7903742039451525,
+          "corr_curv_ref_alt": 0.8644004405325983,
+          "corr_curv_ref_aligned": 0.8644004405325986,
+          "corr_pas_ref_alt": 0.8225117795285746,
+          "corr_pas_ref_aligned": 0.8225117795285743,
+          "corr_dist_ref_alt": 0.7618657092132627,
+          "corr_dist_ref_aligned": 0.7618657092132627,
+          "max_distortion": 0.45315429891981635
+        }
+      },
+      "lohe": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.8348388027424756,
+          "xspace_top1": 0.5307142857142857,
+          "xspace_mrr10": 0.6568018707482993,
+          "xspace_residual": 0.12851505563844431,
+          "mknn_at_10": 0.4911428571428571,
+          "corr_angle_ref_alt": 0.7980080342936153,
+          "corr_angle_ref_aligned": 0.7980080342936157,
+          "corr_curv_ref_alt": 0.8173792413563619,
+          "corr_curv_ref_aligned": 0.8173792413563619,
+          "corr_pas_ref_alt": 0.7820253309972239,
+          "corr_pas_ref_aligned": 0.7820253309972237,
+          "corr_dist_ref_alt": 0.7595788877732468,
+          "corr_dist_ref_aligned": 0.7595788877732467,
+          "max_distortion": 0.4960066024627724
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.8363917917074302,
+          "xspace_top1": 0.6716666666666666,
+          "xspace_mrr10": 0.7848564814814815,
+          "xspace_residual": 0.12790942353578563,
+          "mknn_at_10": 0.6366666666666666,
+          "corr_angle_ref_alt": 0.7903742039451526,
+          "corr_angle_ref_aligned": 0.7903742039451526,
+          "corr_curv_ref_alt": 0.8644004405325983,
+          "corr_curv_ref_aligned": 0.8644004405325985,
+          "corr_pas_ref_alt": 0.8225117795285746,
+          "corr_pas_ref_aligned": 0.8225117795285746,
+          "corr_dist_ref_alt": 0.7618657092132627,
+          "corr_dist_ref_aligned": 0.7618657092132627,
+          "max_distortion": 0.45315429891981623
+        },
+        "telemetry": {
+          "steps_accepted": 0,
+          "backtracks": 5,
+          "final_energy": 0.3557858677741675,
+          "final_pas": 0.018053100947631986
+        }
+      }
+    },
+    {
+      "D": 50,
+      "var_captured_ref": 0.4078698504538317,
+      "var_captured_alt": 0.4151119698894621,
+      "procrustes": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.731991947998508,
+          "xspace_top1": 0.8378571428571429,
+          "xspace_mrr10": 0.9003517573696146,
+          "xspace_residual": 0.10353898782613098,
+          "mknn_at_10": 0.5098571428571429,
+          "corr_angle_ref_alt": 0.6741051061305938,
+          "corr_angle_ref_aligned": 0.6741051061305937,
+          "corr_curv_ref_alt": 0.7244524210357298,
+          "corr_curv_ref_aligned": 0.7244524210357299,
+          "corr_pas_ref_alt": 0.6905882941063439,
+          "corr_pas_ref_aligned": 0.6905882941063438,
+          "corr_dist_ref_alt": 0.5981836712440242,
+          "corr_dist_ref_aligned": 0.5981836712440244,
+          "max_distortion": 0.4026809700312584
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.7122852462765226,
+          "xspace_top1": 0.845,
+          "xspace_mrr10": 0.9040337301587302,
+          "xspace_residual": 0.1072780968741481,
+          "mknn_at_10": 0.5903333333333334,
+          "corr_angle_ref_alt": 0.6617912544314586,
+          "corr_angle_ref_aligned": 0.6617912544314587,
+          "corr_curv_ref_alt": 0.8110149469256264,
+          "corr_curv_ref_aligned": 0.8110149469256265,
+          "corr_pas_ref_alt": 0.6406085195796268,
+          "corr_pas_ref_aligned": 0.6406085195796268,
+          "corr_dist_ref_alt": 0.5989953820936206,
+          "corr_dist_ref_aligned": 0.5989953820936208,
+          "max_distortion": 0.38942465576568613
+        }
+      },
+      "lohe": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.731991947998508,
+          "xspace_top1": 0.8378571428571429,
+          "xspace_mrr10": 0.9003517573696146,
+          "xspace_residual": 0.103538987826131,
+          "mknn_at_10": 0.5098571428571429,
+          "corr_angle_ref_alt": 0.6741051061305938,
+          "corr_angle_ref_aligned": 0.6741051061305938,
+          "corr_curv_ref_alt": 0.7244524210357298,
+          "corr_curv_ref_aligned": 0.7244524210357297,
+          "corr_pas_ref_alt": 0.6905882941063439,
+          "corr_pas_ref_aligned": 0.6905882941063437,
+          "corr_dist_ref_alt": 0.5981836712440242,
+          "corr_dist_ref_aligned": 0.5981836712440243,
+          "max_distortion": 0.4026809700312588
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.7122852462765226,
+          "xspace_top1": 0.845,
+          "xspace_mrr10": 0.9040337301587302,
+          "xspace_residual": 0.1072780968741481,
+          "mknn_at_10": 0.5903333333333334,
+          "corr_angle_ref_alt": 0.6617912544314586,
+          "corr_angle_ref_aligned": 0.6617912544314586,
+          "corr_curv_ref_alt": 0.8110149469256264,
+          "corr_curv_ref_aligned": 0.8110149469256265,
+          "corr_pas_ref_alt": 0.6406085195796268,
+          "corr_pas_ref_aligned": 0.6406085195796268,
+          "corr_dist_ref_alt": 0.5989953820936206,
+          "corr_dist_ref_aligned": 0.5989953820936206,
+          "max_distortion": 0.38942465576568586
+        },
+        "telemetry": {
+          "steps_accepted": 0,
+          "backtracks": 5,
+          "final_energy": 0.5537350700171773,
+          "final_pas": 0.014853807800727885
+        }
+      }
+    },
+    {
+      "D": 100,
+      "var_captured_ref": 0.5625043045752588,
+      "var_captured_alt": 0.5550975948833395,
+      "procrustes": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.683851653653932,
+          "xspace_top1": 0.9828571428571429,
+          "xspace_mrr10": 0.9914285714285714,
+          "xspace_residual": 0.07951708550318828,
+          "mknn_at_10": 0.5172857142857142,
+          "corr_angle_ref_alt": 0.6133601558638322,
+          "corr_angle_ref_aligned": 0.613360155863832,
+          "corr_curv_ref_alt": 0.7445171741052906,
+          "corr_curv_ref_aligned": 0.7445171741052907,
+          "corr_pas_ref_alt": 0.5865810113491711,
+          "corr_pas_ref_aligned": 0.586581011349171,
+          "corr_dist_ref_alt": 0.5180133703117442,
+          "corr_dist_ref_aligned": 0.518013370311744,
+          "max_distortion": 0.3371184531303602
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.6388377318560208,
+          "xspace_top1": 0.9866666666666667,
+          "xspace_mrr10": 0.9930555555555555,
+          "xspace_residual": 0.08498967774312109,
+          "mknn_at_10": 0.5156666666666666,
+          "corr_angle_ref_alt": 0.6684174293357724,
+          "corr_angle_ref_aligned": 0.6684174293357722,
+          "corr_curv_ref_alt": 0.8561327112207996,
+          "corr_curv_ref_aligned": 0.8561327112207997,
+          "corr_pas_ref_alt": 0.6982990484154235,
+          "corr_pas_ref_aligned": 0.6982990484154235,
+          "corr_dist_ref_alt": 0.511923681456292,
+          "corr_dist_ref_aligned": 0.511923681456292,
+          "max_distortion": 0.3571869435448503
+        }
+      },
+      "lohe": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.683851653653932,
+          "xspace_top1": 0.9828571428571429,
+          "xspace_mrr10": 0.9914285714285714,
+          "xspace_residual": 0.07951708550318828,
+          "mknn_at_10": 0.5172857142857142,
+          "corr_angle_ref_alt": 0.6133601558638322,
+          "corr_angle_ref_aligned": 0.6133601558638322,
+          "corr_curv_ref_alt": 0.7445171741052906,
+          "corr_curv_ref_aligned": 0.7445171741052907,
+          "corr_pas_ref_alt": 0.5865810113491711,
+          "corr_pas_ref_aligned": 0.5865810113491712,
+          "corr_dist_ref_alt": 0.5180133703117442,
+          "corr_dist_ref_aligned": 0.518013370311744,
+          "max_distortion": 0.3371184531303601
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.6388377318560208,
+          "xspace_top1": 0.9866666666666667,
+          "xspace_mrr10": 0.9930555555555555,
+          "xspace_residual": 0.08498967774312108,
+          "mknn_at_10": 0.5156666666666666,
+          "corr_angle_ref_alt": 0.6684174293357724,
+          "corr_angle_ref_aligned": 0.6684174293357724,
+          "corr_curv_ref_alt": 0.8561327112207996,
+          "corr_curv_ref_aligned": 0.8561327112207997,
+          "corr_pas_ref_alt": 0.6982990484154235,
+          "corr_pas_ref_aligned": 0.6982990484154232,
+          "corr_dist_ref_alt": 0.511923681456292,
+          "corr_dist_ref_aligned": 0.511923681456292,
+          "max_distortion": 0.3571869435448502
+        },
+        "telemetry": {
+          "steps_accepted": 0,
+          "backtracks": 5,
+          "final_energy": 0.6752861435618362,
+          "final_pas": 0.015622357453178219
+        }
+      }
+    },
+    {
+      "D": 200,
+      "var_captured_ref": 0.7462438996615435,
+      "var_captured_alt": 0.7052745125747361,
+      "procrustes": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.6737271119297665,
+          "xspace_top1": 0.9978571428571429,
+          "xspace_mrr10": 0.9989285714285714,
+          "xspace_residual": 0.05712030165100959,
+          "mknn_at_10": 0.5271428571428571,
+          "corr_angle_ref_alt": 0.6235627891523852,
+          "corr_angle_ref_aligned": 0.6235627891523852,
+          "corr_curv_ref_alt": 0.8065372424465224,
+          "corr_curv_ref_aligned": 0.8065372424465226,
+          "corr_pas_ref_alt": 0.5705936307873222,
+          "corr_pas_ref_aligned": 0.5705936307873218,
+          "corr_dist_ref_alt": 0.4626412516197816,
+          "corr_dist_ref_aligned": 0.46264125161978165,
+          "max_distortion": 0.3133849584526774
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.5756492249361828,
+          "xspace_top1": 0.9983333333333333,
+          "xspace_mrr10": 0.9991666666666666,
+          "xspace_residual": 0.06514221158847903,
+          "mknn_at_10": 0.46399999999999997,
+          "corr_angle_ref_alt": 0.7275110251071759,
+          "corr_angle_ref_aligned": 0.7275110251071759,
+          "corr_curv_ref_alt": 0.8973631886939379,
+          "corr_curv_ref_aligned": 0.8973631886939377,
+          "corr_pas_ref_alt": 0.6927162208246982,
+          "corr_pas_ref_aligned": 0.6927162208246981,
+          "corr_dist_ref_alt": 0.4612097461989372,
+          "corr_dist_ref_aligned": 0.4612097461989372,
+          "max_distortion": 0.2741863605569956
+        }
+      },
+      "lohe": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.6737271119297665,
+          "xspace_top1": 0.9978571428571429,
+          "xspace_mrr10": 0.9989285714285714,
+          "xspace_residual": 0.05712030165100959,
+          "mknn_at_10": 0.5271428571428571,
+          "corr_angle_ref_alt": 0.6235627891523852,
+          "corr_angle_ref_aligned": 0.6235627891523853,
+          "corr_curv_ref_alt": 0.8065372424465224,
+          "corr_curv_ref_aligned": 0.8065372424465227,
+          "corr_pas_ref_alt": 0.5705936307873222,
+          "corr_pas_ref_aligned": 0.5705936307873222,
+          "corr_dist_ref_alt": 0.4626412516197816,
+          "corr_dist_ref_aligned": 0.46264125161978153,
+          "max_distortion": 0.3133849584526778
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.5756492249361828,
+          "xspace_top1": 0.9983333333333333,
+          "xspace_mrr10": 0.9991666666666666,
+          "xspace_residual": 0.06514221158847902,
+          "mknn_at_10": 0.46399999999999997,
+          "corr_angle_ref_alt": 0.7275110251071759,
+          "corr_angle_ref_aligned": 0.7275110251071759,
+          "corr_curv_ref_alt": 0.8973631886939379,
+          "corr_curv_ref_aligned": 0.8973631886939378,
+          "corr_pas_ref_alt": 0.6927162208246982,
+          "corr_pas_ref_aligned": 0.692716220824698,
+          "corr_dist_ref_alt": 0.4612097461989372,
+          "corr_dist_ref_aligned": 0.461209746198937,
+          "max_distortion": 0.2741863605569956
+        },
+        "telemetry": {
+          "steps_accepted": 0,
+          "backtracks": 5,
+          "final_energy": 0.7667844996849804,
+          "final_pas": 0.016117907798639468
+        }
+      }
+    },
+    {
+      "D": 300,
+      "var_captured_ref": 0.8523203106925187,
+      "var_captured_alt": 0.7904759957275324,
+      "procrustes": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.6774819098205673,
+          "xspace_top1": 1.0,
+          "xspace_mrr10": 1.0,
+          "xspace_residual": 0.04636939279161298,
+          "mknn_at_10": 0.5086428571428572,
+          "corr_angle_ref_alt": 0.6419182138438346,
+          "corr_angle_ref_aligned": 0.6419182138438345,
+          "corr_curv_ref_alt": 0.8569543890304969,
+          "corr_curv_ref_aligned": 0.856954389030497,
+          "corr_pas_ref_alt": 0.5599717344296982,
+          "corr_pas_ref_aligned": 0.5599717344296984,
+          "corr_dist_ref_alt": 0.4254730782024338,
+          "corr_dist_ref_aligned": 0.4254730782024338,
+          "max_distortion": 0.28519349457979615
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.5124884610014903,
+          "xspace_top1": 0.9983333333333333,
+          "xspace_mrr10": 0.9991666666666666,
+          "xspace_residual": 0.05700944582543662,
+          "mknn_at_10": 0.417,
+          "corr_angle_ref_alt": 0.7679790088820229,
+          "corr_angle_ref_aligned": 0.7679790088820228,
+          "corr_curv_ref_alt": 0.9249782935655366,
+          "corr_curv_ref_aligned": 0.9249782935655371,
+          "corr_pas_ref_alt": 0.706154823682706,
+          "corr_pas_ref_aligned": 0.7061548236827063,
+          "corr_dist_ref_alt": 0.41823303775873455,
+          "corr_dist_ref_aligned": 0.4182330377587346,
+          "max_distortion": 0.24434031768486572
+        }
+      },
+      "lohe": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.6774819098205673,
+          "xspace_top1": 1.0,
+          "xspace_mrr10": 1.0,
+          "xspace_residual": 0.04636939279161298,
+          "mknn_at_10": 0.5086428571428572,
+          "corr_angle_ref_alt": 0.6419182138438346,
+          "corr_angle_ref_aligned": 0.6419182138438345,
+          "corr_curv_ref_alt": 0.8569543890304969,
+          "corr_curv_ref_aligned": 0.8569543890304969,
+          "corr_pas_ref_alt": 0.5599717344296982,
+          "corr_pas_ref_aligned": 0.5599717344296982,
+          "corr_dist_ref_alt": 0.4254730782024338,
+          "corr_dist_ref_aligned": 0.42547307820243363,
+          "max_distortion": 0.28519349457979576
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.5124884610014903,
+          "xspace_top1": 0.9983333333333333,
+          "xspace_mrr10": 0.9991666666666666,
+          "xspace_residual": 0.05700944582543662,
+          "mknn_at_10": 0.417,
+          "corr_angle_ref_alt": 0.7679790088820229,
+          "corr_angle_ref_aligned": 0.7679790088820232,
+          "corr_curv_ref_alt": 0.9249782935655366,
+          "corr_curv_ref_aligned": 0.924978293565537,
+          "corr_pas_ref_alt": 0.706154823682706,
+          "corr_pas_ref_aligned": 0.706154823682706,
+          "corr_dist_ref_alt": 0.41823303775873455,
+          "corr_dist_ref_aligned": 0.41823303775873455,
+          "max_distortion": 0.24434031768486553
+        },
+        "telemetry": {
+          "steps_accepted": 0,
+          "backtracks": 5,
+          "final_energy": 0.80838322485698,
+          "final_pas": 0.015962245085627647
+        }
+      }
+    },
+    {
+      "D": 500,
+      "var_captured_ref": 0.958428754417601,
+      "var_captured_alt": 0.885271201868625,
+      "procrustes": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.6998352867695299,
+          "xspace_top1": 1.0,
+          "xspace_mrr10": 1.0,
+          "xspace_residual": 0.034650524453778156,
+          "mknn_at_10": 0.4602142857142857,
+          "corr_angle_ref_alt": 0.7107956778446493,
+          "corr_angle_ref_aligned": 0.7107956778446491,
+          "corr_curv_ref_alt": 0.90507841424114,
+          "corr_curv_ref_aligned": 0.9050784142411398,
+          "corr_pas_ref_alt": 0.6119456865865434,
+          "corr_pas_ref_aligned": 0.6119456865865431,
+          "corr_dist_ref_alt": 0.36264252500878824,
+          "corr_dist_ref_aligned": 0.3626425250087881,
+          "max_distortion": 0.276210768338893
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.4084350391205927,
+          "xspace_top1": 0.9983333333333333,
+          "xspace_mrr10": 0.9991666666666666,
+          "xspace_residual": 0.04864421687639376,
+          "mknn_at_10": 0.36383333333333334,
+          "corr_angle_ref_alt": 0.8365295624027742,
+          "corr_angle_ref_aligned": 0.8365295624027747,
+          "corr_curv_ref_alt": 0.9566990621742183,
+          "corr_curv_ref_aligned": 0.9566990621742183,
+          "corr_pas_ref_alt": 0.7352589303290111,
+          "corr_pas_ref_aligned": 0.7352589303290107,
+          "corr_dist_ref_alt": 0.35534046286785465,
+          "corr_dist_ref_aligned": 0.3553404628678547,
+          "max_distortion": 0.22980630227260973
+        }
+      },
+      "lohe": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.6998352867695298,
+          "xspace_top1": 1.0,
+          "xspace_mrr10": 1.0,
+          "xspace_residual": 0.03465052445377814,
+          "mknn_at_10": 0.4602142857142857,
+          "corr_angle_ref_alt": 0.7107956778446493,
+          "corr_angle_ref_aligned": 0.710795677844649,
+          "corr_curv_ref_alt": 0.90507841424114,
+          "corr_curv_ref_aligned": 0.9050784142411398,
+          "corr_pas_ref_alt": 0.6119456865865434,
+          "corr_pas_ref_aligned": 0.6119456865865436,
+          "corr_dist_ref_alt": 0.36264252500878824,
+          "corr_dist_ref_aligned": 0.3626425250087882,
+          "max_distortion": 0.2762107683388938
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.40843503912059276,
+          "xspace_top1": 0.9983333333333333,
+          "xspace_mrr10": 0.9991666666666666,
+          "xspace_residual": 0.04864421687639377,
+          "mknn_at_10": 0.36383333333333334,
+          "corr_angle_ref_alt": 0.8365295624027742,
+          "corr_angle_ref_aligned": 0.8365295624027747,
+          "corr_curv_ref_alt": 0.9566990621742183,
+          "corr_curv_ref_aligned": 0.9566990621742183,
+          "corr_pas_ref_alt": 0.7352589303290111,
+          "corr_pas_ref_aligned": 0.7352589303290111,
+          "corr_dist_ref_alt": 0.35534046286785465,
+          "corr_dist_ref_aligned": 0.35534046286785465,
+          "max_distortion": 0.22980630227260954
+        },
+        "telemetry": {
+          "steps_accepted": 0,
+          "backtracks": 5,
+          "final_energy": 0.8509757261566262,
+          "final_pas": 0.015876248817538498
+        }
+      }
+    },
+    {
+      "D": 768,
+      "var_captured_ref": 1.0,
+      "var_captured_alt": 0.9462481405613817,
+      "procrustes": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.7445586426498721,
+          "xspace_top1": 1.0,
+          "xspace_mrr10": 1.0,
+          "xspace_residual": 0.0257917014345886,
+          "mknn_at_10": 0.3828571428571429,
+          "corr_angle_ref_alt": 0.7820567619700667,
+          "corr_angle_ref_aligned": 0.7820567619700677,
+          "corr_curv_ref_alt": 0.9344787710705146,
+          "corr_curv_ref_aligned": 0.9344787710705145,
+          "corr_pas_ref_alt": 0.7287616310969508,
+          "corr_pas_ref_aligned": 0.7287616310969507,
+          "corr_dist_ref_alt": 0.28170433810231144,
+          "corr_dist_ref_aligned": 0.28170433810231166,
+          "max_distortion": 0.3495130310024296
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.27639449286363477,
+          "xspace_top1": 0.9983333333333333,
+          "xspace_mrr10": 0.9991666666666666,
+          "xspace_residual": 0.04340955351408964,
+          "mknn_at_10": 0.2886666666666667,
+          "corr_angle_ref_alt": 0.8867886205191907,
+          "corr_angle_ref_aligned": 0.886788620519191,
+          "corr_curv_ref_alt": 0.9711169973363575,
+          "corr_curv_ref_aligned": 0.9711169973363575,
+          "corr_pas_ref_alt": 0.8222989400362505,
+          "corr_pas_ref_aligned": 0.8222989400362509,
+          "corr_dist_ref_alt": 0.27625330452974534,
+          "corr_dist_ref_aligned": 0.2762533045297451,
+          "max_distortion": 0.18923585346644006
+        }
+      },
+      "lohe": {
+        "train": {
+          "n": 1400,
+          "xspace_diag_cos": 0.7445586426498719,
+          "xspace_top1": 1.0,
+          "xspace_mrr10": 1.0,
+          "xspace_residual": 0.025791701434588605,
+          "mknn_at_10": 0.3828571428571429,
+          "corr_angle_ref_alt": 0.7820567619700667,
+          "corr_angle_ref_aligned": 0.7820567619700671,
+          "corr_curv_ref_alt": 0.9344787710705146,
+          "corr_curv_ref_aligned": 0.9344787710705146,
+          "corr_pas_ref_alt": 0.7287616310969508,
+          "corr_pas_ref_aligned": 0.7287616310969517,
+          "corr_dist_ref_alt": 0.28170433810231144,
+          "corr_dist_ref_aligned": 0.28170433810231155,
+          "max_distortion": 0.3495130310024286
+        },
+        "held": {
+          "n": 600,
+          "xspace_diag_cos": 0.2763944928636349,
+          "xspace_top1": 0.9983333333333333,
+          "xspace_mrr10": 0.9991666666666666,
+          "xspace_residual": 0.043409553514089656,
+          "mknn_at_10": 0.2886666666666667,
+          "corr_angle_ref_alt": 0.8867886205191907,
+          "corr_angle_ref_aligned": 0.8867886205191907,
+          "corr_curv_ref_alt": 0.9711169973363575,
+          "corr_curv_ref_aligned": 0.9711169973363575,
+          "corr_pas_ref_alt": 0.8222989400362505,
+          "corr_pas_ref_aligned": 0.8222989400362511,
+          "corr_dist_ref_alt": 0.27625330452974534,
+          "corr_dist_ref_aligned": 0.27625330452974545,
+          "max_distortion": 0.18923585346644095
+        },
+        "telemetry": {
+          "steps_accepted": 0,
+          "backtracks": 5,
+          "final_energy": 0.8802384773480563,
+          "final_pas": 0.015454908538368936
+        }
+      }
+    }
+  ]
+}

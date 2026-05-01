@@ -1,0 +1,243 @@
+{
+  "config": {
+    "D": 128,
+    "n_held": 600,
+    "seeds": 3,
+    "bge_ref": "openai-text-embedding-3-large",
+    "out": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/papers/publication/platonic_rotation/data/capability_convergence.json"
+  },
+  "encoders": [
+    "gemini-embedding-001",
+    "openai-text-embedding-3-large",
+    "st__BAAI__bge-base-en-v1.5",
+    "st__BAAI__bge-large-en-v1.5",
+    "st__BAAI__bge-small-en-v1.5",
+    "st__intfloat__e5-large-v2",
+    "st__sentence-transformers__all-mpnet-base-v2"
+  ],
+  "encoder_meta": {
+    "gemini-embedding-001": {
+      "nominal_dim": 768,
+      "capability_rank": 6,
+      "family": "Google",
+      "label": "Gemini-emb"
+    },
+    "openai-text-embedding-3-large": {
+      "nominal_dim": 3072,
+      "capability_rank": 7,
+      "family": "OpenAI",
+      "label": "OpenAI-3-large"
+    },
+    "st__BAAI__bge-base-en-v1.5": {
+      "nominal_dim": 768,
+      "capability_rank": 4,
+      "family": "BGE",
+      "label": "BGE-base"
+    },
+    "st__BAAI__bge-large-en-v1.5": {
+      "nominal_dim": 1024,
+      "capability_rank": 5,
+      "family": "BGE",
+      "label": "BGE-large"
+    },
+    "st__BAAI__bge-small-en-v1.5": {
+      "nominal_dim": 384,
+      "capability_rank": 3,
+      "family": "BGE",
+      "label": "BGE-small"
+    },
+    "st__intfloat__e5-large-v2": {
+      "nominal_dim": 1024,
+      "capability_rank": 5,
+      "family": "E5",
+      "label": "E5-large"
+    },
+    "st__sentence-transformers__all-mpnet-base-v2": {
+      "nominal_dim": 768,
+      "capability_rank": 3,
+      "family": "MPNet",
+      "label": "MPNet-base"
+    }
+  },
+  "pair_results": {
+    "gemini-embedding-001::openai-text-embedding-3-large": {
+      "xspace_top1": 0.9877777777777778,
+      "xspace_mrr10": 0.9937037037037036,
+      "mknn_at_10": 0.5025000000000001,
+      "max_distortion": 0.3203962017057214
+    },
+    "gemini-embedding-001::st__BAAI__bge-base-en-v1.5": {
+      "xspace_top1": 0.9505555555555555,
+      "xspace_mrr10": 0.9718749999999999,
+      "mknn_at_10": 0.4267222222222222,
+      "max_distortion": 0.349370374439856
+    },
+    "gemini-embedding-001::st__BAAI__bge-large-en-v1.5": {
+      "xspace_top1": 0.9577777777777778,
+      "xspace_mrr10": 0.9764775132275133,
+      "mknn_at_10": 0.43100000000000005,
+      "max_distortion": 0.34037170004140777
+    },
+    "gemini-embedding-001::st__BAAI__bge-small-en-v1.5": {
+      "xspace_top1": 0.9272222222222223,
+      "xspace_mrr10": 0.9580694444444444,
+      "mknn_at_10": 0.3945,
+      "max_distortion": 0.36011879611503006
+    },
+    "gemini-embedding-001::st__intfloat__e5-large-v2": {
+      "xspace_top1": 0.965,
+      "xspace_mrr10": 0.9808009259259257,
+      "mknn_at_10": 0.4053333333333334,
+      "max_distortion": 0.35148656822109575
+    },
+    "gemini-embedding-001::st__sentence-transformers__all-mpnet-base-v2": {
+      "xspace_top1": 0.9272222222222223,
+      "xspace_mrr10": 0.9597037037037038,
+      "mknn_at_10": 0.4370555555555556,
+      "max_distortion": 0.37679348634658777
+    },
+    "openai-text-embedding-3-large::st__BAAI__bge-base-en-v1.5": {
+      "xspace_top1": 0.9916666666666667,
+      "xspace_mrr10": 0.9957407407407407,
+      "mknn_at_10": 0.4723333333333333,
+      "max_distortion": 0.3301595743850796
+    },
+    "openai-text-embedding-3-large::st__BAAI__bge-large-en-v1.5": {
+      "xspace_top1": 0.9927777777777776,
+      "xspace_mrr10": 0.9962962962962963,
+      "mknn_at_10": 0.4749444444444444,
+      "max_distortion": 0.34591473819968716
+    },
+    "openai-text-embedding-3-large::st__BAAI__bge-small-en-v1.5": {
+      "xspace_top1": 0.9738888888888889,
+      "xspace_mrr10": 0.9853981481481481,
+      "mknn_at_10": 0.43522222222222223,
+      "max_distortion": 0.35426037284398526
+    },
+    "openai-text-embedding-3-large::st__intfloat__e5-large-v2": {
+      "xspace_top1": 0.9972222222222222,
+      "xspace_mrr10": 0.9985185185185185,
+      "mknn_at_10": 0.4593888888888889,
+      "max_distortion": 0.3127132427650425
+    },
+    "openai-text-embedding-3-large::st__sentence-transformers__all-mpnet-base-v2": {
+      "xspace_top1": 0.9805555555555555,
+      "xspace_mrr10": 0.9896296296296296,
+      "mknn_at_10": 0.4888333333333333,
+      "max_distortion": 0.34188935636241696
+    },
+    "st__BAAI__bge-base-en-v1.5::st__BAAI__bge-large-en-v1.5": {
+      "xspace_top1": 0.9994444444444444,
+      "xspace_mrr10": 0.9997222222222222,
+      "mknn_at_10": 0.5117222222222222,
+      "max_distortion": 0.3122918191688744
+    },
+    "st__BAAI__bge-base-en-v1.5::st__BAAI__bge-small-en-v1.5": {
+      "xspace_top1": 0.9961111111111111,
+      "xspace_mrr10": 0.9978703703703703,
+      "mknn_at_10": 0.47905555555555557,
+      "max_distortion": 0.3277901956415335
+    },
+    "st__BAAI__bge-base-en-v1.5::st__intfloat__e5-large-v2": {
+      "xspace_top1": 0.9961111111111111,
+      "xspace_mrr10": 0.9980555555555556,
+      "mknn_at_10": 0.4543333333333333,
+      "max_distortion": 0.3150459693383943
+    },
+    "st__BAAI__bge-base-en-v1.5::st__sentence-transformers__all-mpnet-base-v2": {
+      "xspace_top1": 0.9883333333333333,
+      "xspace_mrr10": 0.9938888888888888,
+      "mknn_at_10": 0.4759444444444445,
+      "max_distortion": 0.3207613516359052
+    },
+    "st__BAAI__bge-large-en-v1.5::st__BAAI__bge-small-en-v1.5": {
+      "xspace_top1": 0.9933333333333333,
+      "xspace_mrr10": 0.9965740740740742,
+      "mknn_at_10": 0.4614444444444444,
+      "max_distortion": 0.33106023246918675
+    },
+    "st__BAAI__bge-large-en-v1.5::st__intfloat__e5-large-v2": {
+      "xspace_top1": 0.9955555555555556,
+      "xspace_mrr10": 0.9977777777777778,
+      "mknn_at_10": 0.4486666666666667,
+      "max_distortion": 0.31195262275630525
+    },
+    "st__BAAI__bge-large-en-v1.5::st__sentence-transformers__all-mpnet-base-v2": {
+      "xspace_top1": 0.9855555555555555,
+      "xspace_mrr10": 0.9925185185185187,
+      "mknn_at_10": 0.46594444444444444,
+      "max_distortion": 0.33261339362305153
+    },
+    "st__BAAI__bge-small-en-v1.5::st__intfloat__e5-large-v2": {
+      "xspace_top1": 0.9872222222222223,
+      "xspace_mrr10": 0.9931172839506172,
+      "mknn_at_10": 0.4202222222222223,
+      "max_distortion": 0.32771365213142517
+    },
+    "st__BAAI__bge-small-en-v1.5::st__sentence-transformers__all-mpnet-base-v2": {
+      "xspace_top1": 0.9566666666666667,
+      "xspace_mrr10": 0.9758888888888887,
+      "mknn_at_10": 0.43755555555555553,
+      "max_distortion": 0.3378666063259621
+    },
+    "st__intfloat__e5-large-v2::st__sentence-transformers__all-mpnet-base-v2": {
+      "xspace_top1": 0.975,
+      "xspace_mrr10": 0.9860987654320987,
+      "mknn_at_10": 0.429,
+      "max_distortion": 0.3293435616799352
+    }
+  },
+  "centrality": {
+    "gemini-embedding-001": 0.9525925925925925,
+    "openai-text-embedding-3-large": 0.9873148148148148,
+    "st__BAAI__bge-base-en-v1.5": 0.9870370370370369,
+    "st__BAAI__bge-large-en-v1.5": 0.9874074074074072,
+    "st__BAAI__bge-small-en-v1.5": 0.9724074074074074,
+    "st__intfloat__e5-large-v2": 0.9860185185185184,
+    "st__sentence-transformers__all-mpnet-base-v2": 0.9688888888888888
+  },
+  "closure_burden": {
+    "gemini-embedding-001": 0.6850382412458084,
+    "openai-text-embedding-3-large": 0.6423460584452957,
+    "st__BAAI__bge-base-en-v1.5": 0.6520701419663626,
+    "st__BAAI__bge-large-en-v1.5": 0.642473128125777,
+    "st__BAAI__bge-small-en-v1.5": 0.6757537937011848,
+    "st__intfloat__e5-large-v2": 0.6614692100860579,
+    "st__sentence-transformers__all-mpnet-base-v2": 0.659512334108576
+  },
+  "bge_scaling": [
+    {
+      "encoder": "st__BAAI__bge-small-en-v1.5",
+      "ref": "openai-text-embedding-3-large",
+      "nominal_dim": 384,
+      "audit": {
+        "xspace_top1": 0.9661111111111111,
+        "xspace_mrr10": 0.9813796296296297,
+        "mknn_at_10": 0.43522222222222223,
+        "max_distortion": 0.3503938995820235
+      }
+    },
+    {
+      "encoder": "st__BAAI__bge-base-en-v1.5",
+      "ref": "openai-text-embedding-3-large",
+      "nominal_dim": 768,
+      "audit": {
+        "xspace_top1": 0.9883333333333333,
+        "xspace_mrr10": 0.9937962962962964,
+        "mknn_at_10": 0.4723333333333333,
+        "max_distortion": 0.3328026750297434
+      }
+    },
+    {
+      "encoder": "st__BAAI__bge-large-en-v1.5",
+      "ref": "openai-text-embedding-3-large",
+      "nominal_dim": 1024,
+      "audit": {
+        "xspace_top1": 0.9905555555555555,
+        "xspace_mrr10": 0.9950925925925925,
+        "mknn_at_10": 0.4749444444444444,
+        "max_distortion": 0.3456751562741544
+      }
+    }
+  ]
+}

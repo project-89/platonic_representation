@@ -1,0 +1,114 @@
+{
+  "config": {
+    "D": 128,
+    "n_held": 600,
+    "seeds": 3,
+    "weight_mode": "centrality",
+    "leave_self_out": true,
+    "out": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/papers/publication/platonic_rotation/data/platonic_score.json"
+  },
+  "encoders": [
+    "gemini-embedding-001",
+    "openai-text-embedding-3-large",
+    "st__BAAI__bge-base-en-v1.5",
+    "st__BAAI__bge-large-en-v1.5",
+    "st__BAAI__bge-small-en-v1.5",
+    "st__intfloat__e5-large-v2",
+    "st__sentence-transformers__all-mpnet-base-v2"
+  ],
+  "rows": [
+    {
+      "encoder": "gemini-embedding-001",
+      "label": "Gemini-emb",
+      "nominal_dim": 768,
+      "family": "Google",
+      "centrality": 0.9525925925925925,
+      "pcs_mean": 0.9766666666666667,
+      "pcs_std": 0.0023570226039551605,
+      "headroom": 0.023333333333333317
+    },
+    {
+      "encoder": "openai-text-embedding-3-large",
+      "label": "OpenAI-3-large",
+      "nominal_dim": 3072,
+      "family": "OpenAI",
+      "centrality": 0.9873148148148148,
+      "pcs_mean": 0.9944444444444445,
+      "pcs_std": 0.003142696805273565,
+      "headroom": 0.005555555555555536
+    },
+    {
+      "encoder": "st__BAAI__bge-base-en-v1.5",
+      "label": "BGE-base",
+      "nominal_dim": 768,
+      "family": "BGE",
+      "centrality": 0.9870370370370369,
+      "pcs_mean": 0.9977777777777778,
+      "pcs_std": 0.0015713484026367562,
+      "headroom": 0.0022222222222222365
+    },
+    {
+      "encoder": "st__BAAI__bge-large-en-v1.5",
+      "label": "BGE-large",
+      "nominal_dim": 1024,
+      "family": "BGE",
+      "centrality": 0.9874074074074072,
+      "pcs_mean": 0.9944444444444445,
+      "pcs_std": 0.005665577237325309,
+      "headroom": 0.005555555555555536
+    },
+    {
+      "encoder": "st__BAAI__bge-small-en-v1.5",
+      "label": "BGE-small",
+      "nominal_dim": 384,
+      "family": "BGE",
+      "centrality": 0.9724074074074074,
+      "pcs_mean": 0.9922222222222222,
+      "pcs_std": 0.003424674446093907,
+      "headroom": 0.007777777777777772
+    },
+    {
+      "encoder": "st__intfloat__e5-large-v2",
+      "label": "E5-large",
+      "nominal_dim": 1024,
+      "family": "E5",
+      "centrality": 0.9860185185185184,
+      "pcs_mean": 0.9972222222222222,
+      "pcs_std": 0.0015713484026367562,
+      "headroom": 0.002777777777777768
+    },
+    {
+      "encoder": "st__sentence-transformers__all-mpnet-base-v2",
+      "label": "MPNet-base",
+      "nominal_dim": 768,
+      "family": "MPNet",
+      "centrality": 0.9688888888888888,
+      "pcs_mean": 0.9894444444444445,
+      "pcs_std": 0.0028327886186626365,
+      "headroom": 0.01055555555555554
+    }
+  ],
+  "extrapolation": {
+    "pcs_saturation": {
+      "c_inf": 1.0,
+      "A": 0.05204762049559952,
+      "alpha": 0.2711864406779661,
+      "R2": 0.04089277215093412,
+      "constrained": true
+    },
+    "deficit_power_law": {
+      "K": 0.0337147634436587,
+      "alpha": 0.24736743669011568,
+      "R2": 0.03752488558955325,
+      "log_K": -3.3898194531732035,
+      "neg_alpha": -0.24736743669011568
+    },
+    "centrality_saturation": {
+      "c_inf": 1.0,
+      "A": 0.4523162619857664,
+      "alpha": 0.4432203389830508,
+      "R2": 0.1937914718702589,
+      "constrained": true
+    }
+  }
+}

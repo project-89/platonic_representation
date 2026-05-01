@@ -1,0 +1,117 @@
+{
+  "config": {
+    "D": 128,
+    "train_frac": 0.7,
+    "seed": 0,
+    "lohe_steps": 300,
+    "lohe_K": 1.25,
+    "lohe_pas_floor": 0.0,
+    "ref": null,
+    "out": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/papers/publication/platonic_rotation/data/headline_2x2.json"
+  },
+  "encoders_cached": [
+    "gemini-embedding-001",
+    "openai-text-embedding-3-large"
+  ],
+  "ref": "gemini-embedding-001",
+  "results": [
+    {
+      "split": {
+        "N": 2000,
+        "n_train": 1400,
+        "n_held": 600,
+        "train_frac": 0.7,
+        "seed": 0
+      },
+      "chart": {
+        "D": 128
+      },
+      "lohe_kwargs": {
+        "steps": 300,
+        "K": 1.25,
+        "pas_floor": 0.0,
+        "eps_dpas": 0.0001,
+        "eps_speed": 1000.0,
+        "use_nn_targets": true
+      },
+      "A_procrustes_insample": {
+        "n": 1400,
+        "xspace_diag_cos": 0.6807180856617744,
+        "xspace_top1": 0.9928571428571429,
+        "xspace_mrr10": 0.9964285714285714,
+        "xspace_residual": 0.07063129533206065,
+        "mknn_at_10": 0.5307142857142857,
+        "corr_angle_ref_alt": 0.6072680160574064,
+        "corr_angle_ref_aligned": 0.6072680160574064,
+        "corr_curv_ref_alt": 0.7599245540418985,
+        "corr_curv_ref_aligned": 0.7599245540418985,
+        "corr_pas_ref_alt": 0.5398002302021269,
+        "corr_pas_ref_aligned": 0.5398002302021266,
+        "corr_dist_ref_alt": 0.5000343553051816,
+        "corr_dist_ref_aligned": 0.5000343553051818,
+        "max_distortion": 0.3496088513220198
+      },
+      "B_lohe_insample": {
+        "n": 1400,
+        "xspace_diag_cos": 0.3850066245035286,
+        "xspace_top1": 0.8071428571428572,
+        "xspace_mrr10": 0.8724824263038548,
+        "xspace_residual": 0.09802689151902334,
+        "mknn_at_10": 0.5307142857142857,
+        "corr_angle_ref_alt": 0.6072680160574064,
+        "corr_angle_ref_aligned": 0.6072680160574063,
+        "corr_curv_ref_alt": 0.7599245540418985,
+        "corr_curv_ref_aligned": 0.7599245540418987,
+        "corr_pas_ref_alt": 0.5398002302021269,
+        "corr_pas_ref_aligned": 0.5398002302021268,
+        "corr_dist_ref_alt": 0.5000343553051816,
+        "corr_dist_ref_aligned": 0.5000343553051815,
+        "max_distortion": 0.3496088513220203
+      },
+      "C_procrustes_heldout": {
+        "n": 600,
+        "xspace_diag_cos": 0.6197728568433748,
+        "xspace_top1": 0.9933333333333333,
+        "xspace_mrr10": 0.9966666666666667,
+        "xspace_residual": 0.07707820107249695,
+        "mknn_at_10": 0.49483333333333335,
+        "corr_angle_ref_alt": 0.6767183095225268,
+        "corr_angle_ref_aligned": 0.6767183095225269,
+        "corr_curv_ref_alt": 0.8743499831940643,
+        "corr_curv_ref_aligned": 0.8743499831940644,
+        "corr_pas_ref_alt": 0.6932171671695686,
+        "corr_pas_ref_aligned": 0.6932171671695684,
+        "corr_dist_ref_alt": 0.49749471571298604,
+        "corr_dist_ref_aligned": 0.49749471571298604,
+        "max_distortion": 0.2934620847226848
+      },
+      "D_lohe_heldout": {
+        "n": 600,
+        "xspace_diag_cos": 0.3357953110243815,
+        "xspace_top1": 0.695,
+        "xspace_mrr10": 0.7906574074074074,
+        "xspace_residual": 0.10187344224082173,
+        "mknn_at_10": 0.49483333333333335,
+        "corr_angle_ref_alt": 0.6767183095225268,
+        "corr_angle_ref_aligned": 0.6767183095225269,
+        "corr_curv_ref_alt": 0.8743499831940643,
+        "corr_curv_ref_aligned": 0.8743499831940643,
+        "corr_pas_ref_alt": 0.6932171671695686,
+        "corr_pas_ref_aligned": 0.6932171671695687,
+        "corr_dist_ref_alt": 0.49749471571298604,
+        "corr_dist_ref_aligned": 0.4974947157129859,
+        "max_distortion": 0.29346208472268515
+      },
+      "telemetry_lohe": {
+        "steps_accepted": 74,
+        "backtracks": 6,
+        "final_energy": 1.999999966433614e-09,
+        "final_pas": 0.03239750581280679
+      },
+      "pair": {
+        "ref": "gemini-embedding-001",
+        "alt": "openai-text-embedding-3-large"
+      }
+    }
+  ]
+}

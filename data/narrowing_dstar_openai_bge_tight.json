@@ -1,0 +1,54 @@
+{
+  "config": {
+    "ref": "openai-text-embedding-3-large",
+    "alt": "st__BAAI__bge-large-en-v1.5",
+    "metric": "xspace_top1",
+    "tol": 0.005,
+    "low": 20,
+    "high": 400,
+    "n_held": 600,
+    "seeds": 5,
+    "sat_D": 768,
+    "out": "data/narrowing_dstar_openai_bge.json"
+  },
+  "ref": "openai-text-embedding-3-large",
+  "alt": "st__BAAI__bge-large-en-v1.5",
+  "sat_D": 768,
+  "sat_score": 0.943,
+  "sat_std": 0.009510228411791381,
+  "tol": 0.002,
+  "metric": "xspace_top1",
+  "trajectory": [
+    {
+      "D": 62,
+      "step": "bracket_low",
+      "score": 0.9339999999999999,
+      "gap": 0.009000000000000008,
+      "saturated": false,
+      "stds": {
+        "xspace_top1": 0.009463379711052242,
+        "xspace_mrr10": 0.005071847659968362,
+        "mknn_at_10": 0.007689386624865921,
+        "max_distortion": 0.016579707455788285
+      }
+    },
+    {
+      "D": 1024,
+      "step": "bracket_high",
+      "score": 0.731,
+      "gap": 0.21199999999999997,
+      "saturated": false,
+      "stds": {
+        "xspace_top1": 0.011953614051360726,
+        "xspace_mrr10": 0.00622298954220699,
+        "mknn_at_10": 0.008440642418942086,
+        "max_distortion": 0.03952689972930339
+      }
+    }
+  ],
+  "D_star": null,
+  "interval": {
+    "D_below_sat": 1024,
+    "D_at_sat": null
+  }
+}

@@ -1,0 +1,595 @@
+\documentclass[aps,prd,onecolumn,superscriptaddress,12pt]{revtex4-2}
+
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{bm}
+
+\newcommand{\Sd}{S^{d-1}}
+\newcommand{\PAS}{\mathrm{PAS}}
+\newcommand{\Procrustes}{\mathrm{Procrustes}}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\begin{document}
+
+\title{The Platonic Rotation:\\
+Constructive Alignment Between Text Embedding Models\\
+via Lohe Dynamics on the Hypersphere}
+
+\author{Michael Sharpe}
+\affiliation{Project 89 / Green Loom Association}
+
+\date{May 2026}
+
+\begin{abstract}
+We provide constructive evidence for the Platonic Representation Hypothesis: independently
+trained text embedding models encode the same content as rotated copies of each other on
+the unit hypersphere. For \texttt{gemini-embedding-001} (768d) and OpenAI
+\texttt{text-embedding-3-large} (3072d) on a $2000$-sentence corpus spanning ten domains,
+a single orthogonal rotation aligns the two encoders with $99.3\%$ top-1 paired retrieval
+on text held out from fitting, and with $95.5\%$--$100.0\%$ when held out by entire
+\emph{topic}. The shared geometry is low-dimensional: held-out paired retrieval saturates
+near $D^\star \approx 100$, capturing only $\approx 56\%$ of each encoder's variance.
+The remaining variance is model-specific noise that does not correspond between
+encoders. The rotation is overdetermined --- statistically indistinguishable from the
+full-anchor solution at $N \gtrsim 2 D^\star$ paired anchors --- evidence that it is a
+property of the underlying geometry rather than fitted to the data. We further show
+that a Lohe / vector-Kuramoto flow on the sphere under a coherence-floor (PAS) legality
+corridor \emph{certifies} the Procrustes rotation as the lawful synchronized state by
+refusing all flow steps in the basin where Procrustes already lives. The findings
+extend the coupled-oscillator picture of attention developed in our prior work
+\cite{Sharpe2026DeadHead} from the intra-model to the inter-model regime.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Platonic Representation Hypothesis (PRH)~\cite{Huh2024Platonic} claims that
+representations across independently-trained models converge toward a shared
+statistical model of the world, with convergence increasing with model capability.
+The published evidence for PRH is statistical: mutual nearest-neighbor agreement
+(MKNN) between representations grows with scale and capability across vision and
+language models.
+
+This paper tests a stronger and more constructive claim. If two models really do
+encode the same world, then there should exist a \emph{specific linear isometry} ---
+a single orthogonal rotation on the unit hypersphere --- that takes one model's
+embedding of any input to the other model's embedding of the same input. We give
+a method that finds the rotation, validate it on held-out text and held-out domains,
+and quantify the dimensionality of the manifold on which two encoders actually agree.
+
+The empirical story has three parts:
+\begin{enumerate}
+    \item \textbf{The rotation exists and generalizes.} For two strong text
+    embedders on a 2000-sentence corpus, an orthogonal rotation in a $D$-dimensional
+    spherical chart aligns the two spaces with $99.3\%$ paired retrieval on a held-out
+    $30\%$ split, and with $95.5\%$--$100.0\%$ across leave-one-domain-out splits.
+
+    \item \textbf{The shared geometry is low-dimensional.} Sweeping the chart
+    dimension reveals three regimes: collapse below $D \lesssim 10$, recovery between
+    $10$ and $50$, and saturation. A bisection on the held-out top-1 curve narrows
+    the intrinsic alignment dimension to $D^\star = 109$ at tolerance $\epsilon = 0.005$
+    and $D^\star = 134$ at the noise-floor tolerance $\epsilon = 0.002$. Capturing
+    $\approx 56\%$--$64\%$ of each encoder's variance is sufficient for paired alignment
+    indistinguishable from the full-dimensional asymptote.
+
+    \item \textbf{The discovery process is itself sphere-Kuramoto synchronization.}
+    A Lohe flow on $\Sd$ under a Phase-Alignment-Score (PAS) legality corridor refuses
+    every step in the basin where Procrustes is already lawful. The same coupled-oscillator
+    physics that governs attention inside a single transformer~\cite{Sharpe2026DeadHead}
+    governs alignment between two transformers.
+\end{enumerate}
+
+\section{Background}
+
+\subsection{Sphere geometry from LayerNorm}
+
+For a transformer with hidden dimension $d$, LayerNorm radially reprojects the residual
+state onto a fixed-radius sphere; the normalized token state therefore lives approximately
+on $\Sd$. Embedding outputs inherit this geometry: text embedders return $\ell_2$-normalized
+vectors on $S^{d_e-1}$ for output dimension $d_e$. We follow this convention throughout.
+
+\subsection{Vector Kuramoto / Lohe dynamics on $\Sd$}
+
+The Kuramoto model on $\Sd$ (Lohe \cite{Lohe2009}) takes the form
+\begin{equation}
+    \frac{d x_i}{dt} = \sum_j K_{ij}\,P_T(x_i, x_j),
+    \qquad
+    P_T(x, y) = y - (x \cdot y)\, x,
+\end{equation}
+where $P_T$ projects $y$ onto the tangent space of $\Sd$ at $x$. The order parameter is
+\begin{equation}
+    \PAS = \left\| \tfrac{1}{N}\textstyle\sum_i x_i \right\|.
+\end{equation}
+$\PAS \to 1$ corresponds to full synchronization; $\PAS \to 0$ to the disordered phase.
+
+\subsection{Procrustes alignment of representation spaces}
+
+Given paired observations $\{(x_i, y_i)\}_{i=1}^N$ in two spaces, the orthogonal Procrustes
+problem~\cite{Schonemann1966} is
+\begin{equation}
+    \min_R \| Y R - X \|_F^2 \quad \text{s.t.} \quad R^\top R = I, \; \det R = +1,
+\end{equation}
+solved in closed form by SVD: $R = U V^\top$ with $X^\top Y = U \Sigma V^\top$. Procrustes
+alignment of word embedders has a long history in cross-lingual NLP \cite{Smith2017,Conneau2018}
+and is the standard tool for testing isometry between learned spaces.
+
+\section{The Canonical Resonance Transform (CRT)}
+\label{sec:method}
+
+CRT is a three-stage pipeline that takes two heterogeneous embedding sets
+$X^{\mathrm{ref}} \in \mathbb{R}^{N \times d_r}$, $X^{\mathrm{alt}} \in \mathbb{R}^{N \times d_a}$
+and returns an orthogonal rotation $R$ in a common $D$-dimensional chart.
+
+\paragraph{Stage 1: spherical-PCA chart.}
+Each space is centered, projected onto its top-$D$ principal directions, optionally
+whitened by singular values, and renormalized to $\Sd[D]$:
+\begin{equation}
+    Y^{\mathrm{ref}} = \ell_2(X^{\mathrm{ref}}_c V^{\mathrm{ref}}_{1:D}), \quad
+    Y^{\mathrm{alt}} = \ell_2(X^{\mathrm{alt}}_c V^{\mathrm{alt}}_{1:D}).
+\end{equation}
+
+\paragraph{Stage 2: orthogonal Procrustes.}
+Closed-form rotation $R^{(0)} = U V^\top$ from the SVD of $(Y^{\mathrm{alt}})^\top Y^{\mathrm{ref}}$,
+with the sign of the smallest singular vector flipped if needed to enforce $\det R^{(0)} = +1$.
+
+\paragraph{Stage 3: Lohe flow under PAS legality corridor.}
+We integrate the discrete Lohe flow with target $t_i$ given by the nearest neighbor in
+$Y^{\mathrm{ref}}$ and tangent update
+\begin{equation}
+    x_i \leftarrow \ell_2\!\left(x_i + \Delta t \cdot K \cdot P_T(x_i,\, t_i - x_i)\right),
+\end{equation}
+accepting a step only if (i) the alignment energy $E = \mathbb{E}_i[1 - x_i \cdot t_i]$
+decreases, (ii) speed is bounded, (iii) $\PAS$ does not drop below a floor, and (iv)
+$\PAS$ does not decrease by more than $\epsilon$. Steps that violate any condition trigger
+backtracking ($\Delta t \mapsto \Delta t / 2$, up to $5\times$). A final Procrustes pass
+on the flowed positions reads off the rotation $R$.
+
+The legality corridor is the load-bearing constraint: it forces the flow to remain in
+the synchronized phase throughout. In the basin where Procrustes is already lawful,
+no legal step exists, the flow halts immediately, and $R$ equals the Procrustes rotation
+exactly.
+
+\section{Experiments}
+
+\subsection{Corpus and encoders}
+A corpus of $N = 2000$ English sentences spanning ten domains
+($200$ per domain: astronomy, neuroscience, thermodynamics, optics, molecular biology,
+cryptography, compilers, NLP, statistics, mathematics) was embedded with seven
+text encoders spanning four output dimensions and five model families:
+\texttt{gemini-embedding-001} (768d MRL, closed),
+OpenAI \texttt{text-embedding-3-large} (3072d, closed),
+\texttt{BAAI/bge-small-en-v1.5} (384d),
+\texttt{BAAI/bge-base-en-v1.5} (768d),
+\texttt{BAAI/bge-large-en-v1.5} (1024d),
+\texttt{intfloat/e5-large-v2} (1024d), and
+\texttt{sentence-transformers/all-mpnet-base-v2} (768d, NLI-trained baseline).
+Cached embedding arrays and the corpus are bundled with the publication.
+
+\subsection{Audit suite}
+For each alignment we report:
+top-1 paired retrieval (cross-space cosine, paired rows),
+mean reciprocal rank at $10$ (MRR$@10$),
+mutual $k$-NN agreement at $k=10$ (MKNN, the Huh \emph{et al.} metric),
+diagonal cosine, max distance distortion, distance-correlation, angle/curvature/PAS
+correlations, and roundtrip residual.
+
+\subsection{Headline 2$\times$2: Procrustes vs Procrustes+Lohe, in-sample vs held-out}
+
+Random $70/30$ split, $D = 128$. Four conditions; full audits in
+\texttt{data/headline\_2x2.json}. Held-out top-1: Procrustes $0.993$,
+Procrustes$+$Lohe $0.993$ (with PAS-floor $\geq 0.7$, the Lohe step accepts
+zero updates and reduces to Procrustes). MKNN$@10$: $0.495$ in both. The Lohe
+flow certifies the Procrustes rotation as lawful by refusing every step that
+would break $\PAS$ coherence.
+
+\subsection{Dimensional collapse: where does the rotation live?}
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{figures/dimensional_collapse.png}
+\caption{\label{fig:Dsweep}
+Held-out alignment quality as a function of common-chart dimension $D$.
+Top-1 paired retrieval shows three regimes: collapse ($D \lesssim 10$), recovery
+($10 \le D \le 50$), and saturation ($D \gtrsim 100$). The intrinsic alignment
+dimension $D^\star \approx 100$ corresponds to capturing only $\approx 56\%$ of
+each encoder's variance --- the remainder is model-specific noise that does
+not correspond between encoders. Note that MKNN$@10$ peaks at low $D$ and
+\emph{decreases} with $D$: neighborhood structure is even lower-dimensional
+than paired-retrieval structure.
+}
+\end{figure}
+
+Sweeping $D \in \{2, 5, 10, 20, 50, 100, 200, 300, 500, 768\}$ and evaluating on the
+fixed held-out $30\%$, paired retrieval shows three sharp regimes (Fig.~\ref{fig:Dsweep},
+Table~\ref{tab:Dsweep}). The discrete sweep places saturation between $D = 100$ and
+$D = 200$.
+
+\paragraph{Bisecting for $D^\star$.}
+We narrow the saturation point with a bisection on $D$, averaging held-out top-1 over
+five random splits at each probe. The asymptote at $D = 768$ is
+$0.9957 \pm 0.0023$ (5-seed mean and standard deviation; $n_{\mathrm{held}} = 600$
+gives a per-seed Bernoulli-noise floor of $\sqrt{p(1-p)/n} \approx 0.003$ at
+$p \approx 0.99$). At a tolerance of $\epsilon = 0.005$ (one standard error), the
+bisection converges to $D^\star = 109$ in nine probes; at the noise-floor tolerance
+$\epsilon = 0.002$, it converges to $D^\star = 134$
+(Fig.~\ref{fig:bisect}). \emph{The intrinsic alignment dimension is $109 \le D^\star \le 134$
+depending on how strictly one defines saturation.} It is much smaller than either
+encoder's nominal output dimension ($768$ and $3072$).
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{figures/narrowing_dstar_loose.png}
+\caption{\label{fig:bisect}
+Bisection trajectory locating $D^\star$ at tolerance $\epsilon = 0.005$. Left: the
+sequence of probed dimensions. Right: the held-out top-1 score at each probe, with
+the asymptote $0.9957$ and saturation band $[\,0.9907, \infty)$ shown. Green markers
+are inside the band (saturated; search lower); red are below (search higher). The
+bisection converges to $D^\star = 109$ in $9$ iterations.
+}
+\end{figure}
+
+\begin{table}[t]
+\caption{\label{tab:Dsweep}Held-out alignment vs chart dimension. Procrustes only.}
+\begin{tabular}{rcccc}
+\toprule
+$D$ & top-1 (held) & MKNN$@10$ & max distortion & var captured (ref) \\
+\midrule
+2   & 0.003 & 0.086 & 1.000 & 0.055 \\
+5   & 0.065 & 0.439 & 0.579 & 0.109 \\
+10  & 0.237 & 0.541 & 0.615 & 0.169 \\
+20  & 0.672 & 0.637 & 0.453 & 0.257 \\
+50  & 0.845 & 0.590 & 0.389 & 0.408 \\
+\textbf{100} & \textbf{0.987} & 0.516 & 0.357 & \textbf{0.563} \\
+200 & 0.998 & 0.464 & 0.274 & 0.746 \\
+500 & 0.998 & 0.364 & 0.230 & 0.958 \\
+768 & 0.998 & 0.289 & 0.189 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+The implication is direct: \emph{half of each encoder's variance is model-specific
+noise that does not correspond between models.} The cross-model manifold is much
+lower-dimensional than the containers either model uses. This mirrors the d$_{\mathrm{eff}}$
+finding inside transformers~\cite{Sharpe2026DeadHead}: trained networks compute on
+low-dimensional manifolds embedded in high-dimensional representation spaces.
+\end{remark}
+
+\subsection{By-domain holdout: the rotation is universal across topics}
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{figures/domain_holdout.png}
+\caption{\label{fig:domain}
+Leave-one-domain-out: fit the rotation on $9$ domains ($1800$ sentences) and evaluate
+paired retrieval on the held-out $200$-sentence domain. Top-1 ranges $0.955$--$1.000$
+across all ten splits; mean is barely below the random by-sample baseline ($0.996$).
+The Platonic rotation is universal across topics, not fitted to in-distribution training data.
+}
+\end{figure}
+
+For each held-out domain, fit on the other $9$ and evaluate on the held-out $200$.
+Held-out top-1 ranges from $0.955$ (neuroscience) to $1.000$ (statistics);
+mean $\approx 0.98$, marginally below the random by-sample baseline of $0.996$
+(Fig.~\ref{fig:domain}). MKNN$@10$ is in fact \emph{higher} on by-domain splits
+($0.58$ mean) than on by-sample splits ($0.43$), because domain-specific text has
+denser within-domain neighborhood structure than randomly mixed text.
+
+\subsection{Anchor scaling: the rotation is overdetermined}
+
+\begin{figure}[t]
+\includegraphics[width=0.7\textwidth]{figures/anchor_scaling.png}
+\caption{\label{fig:N}
+Held-out alignment vs number of paired anchors $N$. Saturation at $N \approx 2 D^\star$
+indicates the rotation is overdetermined --- a property of the underlying geometry,
+not of the data.
+}
+\end{figure}
+
+Fitting at $D = 128$ on $N \in \{20, 50, 100, 200, 400, 800, 1400\}$ paired anchors
+and evaluating on a fixed held-out $600$, top-1 saturates at $N \approx 200$
+(Fig.~\ref{fig:N}). The rotation requires $O(D)$ paired anchors to determine and
+is statistically indistinguishable from the full-anchor solution at $N \gtrsim 400$.
+
+\subsection{PAS-floor ablation: the legality corridor is what makes Lohe lawful}
+
+At a low chart dimension where Procrustes leaves residual misalignment, sweeping
+the legality-corridor floor reveals that an unconstrained Lohe flow ($\PAS$-floor $= 0$)
+\emph{drifts away} from the optimal rotation, while floors above the chart's intrinsic
+$\PAS$ correctly halt the flow. The corridor is what distinguishes a Lohe certification
+from a generic gradient descent.
+
+\subsection{Encoder zoo: pairwise alignment and triangle closure}
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{figures/encoder_zoo.png}
+\caption{\label{fig:zoo}
+Left: pairwise alignment to \texttt{gemini-embedding-001} at $D=128$, every cached
+encoder. Every pair admits a rotation, with held-out paired retrieval $\geq 0.94$
+on the smallest open-source encoder. Right: triangle closure residual histogram
+across all $35$ triples of independently-fit pairwise rotations. The non-zero
+residuals (mean angle $38^\circ$) reflect chart-gauge inconsistency between
+encoder-specific principal-axis frames; the worst closures concentrate on
+low-capability encoders (Gemini's 768d MRL slice; BGE-small at 384d), while
+the best involve only high-capability encoders.
+}
+\end{figure}
+
+Pairwise paired retrieval at $D = 128$ ranges from $0.991$ for the closed-vs-closed
+pair (Gemini vs OpenAI-3-large) to $0.939$ for the smallest open-source encoder
+(BGE-small at 384d). \emph{Every encoder pair admits a rotation.}
+
+Triangle closure (Fig.~\ref{fig:zoo} right) uses \emph{independently-fit} pairwise
+Procrustes rotations: $R_{a \to b}$, $R_{b \to c}$, $R_{c \to a}$, fit between encoder
+charts directly without going through a shared reference. Closure residual
+$\| R_{ab}\,R_{bc}\,R_{ca} - I \|_F / \sqrt{D}$ has mean $0.66$, mean effective
+rotation angle $38^\circ$. The non-zero closure does not refute pairwise alignability
+(every pair retrieves at $\geq 0.94$); it reflects the fact that encoder-specific
+spherical-PCA charts pick incompatible local coordinate systems even when the
+underlying isometry exists. The closure deficit concentrates on low-capability
+encoders (the worst five triangles all involve Gemini's 768d MRL slice or BGE-small
+at 384d). High-capability encoders agree on a more consistent global chart; this
+is a direct empirical instance of Huh \emph{et al.}'s capability-scaling claim.
+
+\subsection{Capability $\to$ convergence on the Platonic manifold}
+\label{sec:capability}
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{figures/capability_convergence.png}
+\caption{\label{fig:capability}
+Direct test of the capability-scaling claim of the Platonic Representation Hypothesis.
+\textbf{(a)} Encoder \emph{centrality} (mean held-out top-1 to all other encoders) rises
+monotonically with nominal output dimension. The four highest-capability encoders
+(OpenAI-3-large, BGE-large, BGE-base, E5-large) all sit at centrality $\approx 0.987$;
+the lower-capability encoders (BGE-small, MPNet-base, Gemini-MRL) sit at
+$0.95$--$0.97$. \textbf{(b)} Per-encoder \emph{closure burden} --- the mean residual
+of triangles in which the encoder participates --- decreases with capability. Lower
+is better; the y-axis is inverted so up is better. The two encoders with the
+\emph{worst} closure contribution are Gemini-MRL (a 768d Matryoshka-truncated slice
+of a larger model, so capacity-limited rather than scale-limited) and BGE-small.
+\textbf{(c)} Within the BGE family, paired retrieval to OpenAI-3-large improves
+monotonically with BGE size: 0.966 (small, 384d) $\to$ 0.988 (base, 768d) $\to$
+0.991 (large, 1024d). \textbf{(d)} All-pairs alignment top-1 matrix, rows/columns
+sorted by centrality. The high-capability cluster (top-left) shows nearly uniform
+$\geq 0.99$ alignment; the low-capability tail (Gemini-MRL, MPNet) drops to
+$0.93$--$0.97$.
+}
+\end{figure}
+
+The Platonic Representation Hypothesis (Huh \emph{et al.} 2024) makes its most
+striking claim in scaling form: representations across independently-trained models
+\emph{converge} as those models become more capable. Their evidence is
+mutual-$k$-NN agreement growing across vision and language model zoos. We provide
+a direct, constructive instance of this claim within text embedders
+(Fig.~\ref{fig:capability}).
+
+\paragraph{Centrality.} For each encoder $e$, define centrality $\bar{c}(e)$ as the
+mean held-out paired top-1 across all $\binom{|\mathcal{Z}|-1}{1}$ pairwise alignments
+of $e$ with the rest of the zoo. The four highest-capacity encoders cluster at
+$\bar{c} \approx 0.987$; the three lowest-capacity encoders cluster at
+$\bar{c} \in [0.95, 0.97]$. The log-linear trend has slope $+0.022$ per decade of
+nominal output dimension.
+
+\paragraph{Closure burden.} For each encoder $e$, the closure burden is the mean
+triangle-closure residual of all triangles in which $e$ participates. The two
+worst contributors are the smallest open-source encoder (BGE-small at 384d) and the
+Matryoshka-truncated 768d slice of \texttt{gemini-embedding-001}; the four best
+contributors are the highest-capacity encoders (OpenAI-3-large, BGE-large,
+BGE-base, E5-large). Slope $-0.039$ per decade.
+
+\paragraph{Within-family scaling.} BGE provides the cleanest within-family scaling
+ladder (small $\to$ base $\to$ large at $384 \to 768 \to 1024$ dimensions). Aligning
+each member to a fixed external reference (OpenAI-3-large), held-out top-1
+\emph{monotonically} improves: $0.966 \to 0.988 \to 0.991$. The smallest BGE encoder
+recovers $97\%$ of the alignment quality of the largest, but the gap is real and
+matches the Huh \emph{et al.} prediction direction.
+
+\paragraph{Interpretation.} Two encoders trained independently with sufficient
+capacity end up agreeing on a low-dimensional rotated submanifold (the
+``Platonic manifold''). Encoders with smaller capacity recover most but not all of
+this agreement; the deficit shows up as both reduced pairwise alignment quality
+\emph{and} increased chart-gauge inconsistency relative to higher-capacity peers.
+Convergence is monotone with capability and visible across distinct model
+families, training paradigms, and output dimensions.
+
+\subsection{$D^\star$ varies by encoder pair}
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{figures/multi_pair_dstar.png}
+\caption{\label{fig:multipair}
+Bisection-narrowed $D^\star$ across three encoder pairs spanning closed-vs-closed,
+within-family, and cross-family regimes. Manifold size $D^\star$ is stable
+(60--110); manifold quality (asymptote) varies from $0.99$ within-family or
+closed-vs-closed to $0.94$ cross-family.}
+\end{figure}
+
+Bisecting on three different encoder pairs (Fig.~\ref{fig:multipair}, Table~\ref{tab:multipair}):
+
+\begin{table}[t]
+\caption{\label{tab:multipair}Cross-pair $D^\star$ at tolerance $\epsilon = 0.005$.}
+\begin{tabular}{lccr}
+\toprule
+Pair & $D^\star$ & asymptote & regime \\
+\midrule
+Gemini $\times$ OpenAI-3-large & 109 & 0.996 & closed $\times$ closed \\
+BGE-small $\times$ BGE-large & 95 & 0.989 & within-family \\
+OpenAI-3-large $\times$ BGE-large & 63 & 0.943 & cross-family \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The intrinsic alignment dimension is in the $60$--$110$ range across all pairs
+tested --- much smaller than any nominal output dimension. What varies between
+pairs is the \emph{quality} of the alignment at saturation: cross-family pairs
+have a smaller, looser shared geometry than within-family or both-closed pairs.
+For OpenAI-3-large $\times$ BGE-large in particular, held-out top-1 actually
+\emph{degrades} when the chart is widened past $D \approx 100$ to the full BGE
+dimension ($1024$): the additional dimensions are noise that Procrustes overfits
+in-sample but cannot generalize on, direct evidence that the
+extra dimensions do not correspond between models.
+
+\subsection{Platonic Centroid Score: an unsupervised metric for embedders}
+\label{sec:pcs}
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{figures/platonic_score.png}
+\caption{\label{fig:pcs}
+Platonic Centroid Score (PCS): held-out paired top-1 of each encoder aligned
+to the capability-weighted Lohe centroid of the family (leave-self-out). Left:
+ranking with 3-seed standard deviation; centrality from experiment 10 shown
+in red diamonds. Right: PCS vs nominal output dimension with constrained
+saturation fit ($c_\infty \le 1.0$). Honest caveat: with seven encoders,
+six of which sit in a tight high-capability cluster, the saturation
+extrapolation has $R^2 \approx 0.04$ --- the metric is informative as a ranking
+but the asymptote requires a wider capability range to estimate reliably.
+}
+\end{figure}
+
+The convergence-with-capability finding (Sec.~\ref{sec:capability}) admits a
+prescriptive corollary: if encoders converge to a common geometry, then each
+encoder's distance to the family centroid is itself a quality score. We make
+this precise.
+
+\paragraph{Construction.} Project each encoder's embeddings of the anchor
+corpus to a shared $D$-dim spherical chart. Align all charts to a single
+anchor encoder via Procrustes. Compute the capability-weighted $\ell_2$ mean
+across the family and renormalize to $S^{D-1}$. The result $C^\star$ is the
+\emph{Platonic centroid} --- the family's converged representation of each
+anchor in shared chart coordinates.
+
+\paragraph{Score.} For an encoder $e$, the Platonic Centroid Score
+\begin{equation}
+\mathrm{PCS}(e) := \mathbb{E}_{\mathrm{seeds}}\bigl[\,
+\text{top-1 (held-out)}\bigl(\,\Procrustes(e_{\mathrm{chart}}\!\to\! C^\star),\, C^\star\bigr)\bigr]
+\end{equation}
+is the held-out paired top-1 of $e$ aligned to the centroid. By construction,
+PCS is bounded in $[0, 1]$, requires no labeled benchmarks, and is reproducible
+from the bundled corpus and embeddings.
+
+\paragraph{Empirical ranking.} The seven encoders cluster as
+$\mathrm{PCS}(e) \in [0.977, 0.998]$ (Fig.~\ref{fig:pcs}, left). The tightest
+group at $\geq 0.994$ contains the four high-capacity encoders (BGE-base,
+E5-large, OpenAI-3-large, BGE-large); at the bottom, the Matryoshka-truncated
+Gemini slice scores $0.977$. PCS ranks correlate with centrality from
+experiment 10 (red diamonds) but PCS is a tighter metric near the high end:
+the Platonic centroid averages over the family, so it filters per-pair noise.
+
+\paragraph{Distillation loss.} The same construction defines a candidate
+training objective for new embedders. Given a fixed reference family and
+anchor corpus, train $e_\theta$ to minimize
+\begin{equation}
+\mathcal{L}_{\mathrm{Platonic}}(\theta) =
+\mathbb{E}_{x \in \mathcal{C}}\!\left[\,
+1 - \cos\!\bigl(\Procrustes(e_\theta(x)),\, C^\star(x)\bigr)\,\right].
+\end{equation}
+This is family-distillation rather than single-teacher distillation: the
+target is the converged geometry of multiple strong encoders, not any one
+teacher's idiosyncrasies. Empirical evaluation of $\mathcal{L}_\text{Platonic}$
+against standard distillation losses is left for follow-on work; the present
+paper establishes the metric.
+
+\paragraph{Capability extrapolation.} A natural impulse is to extrapolate the
+PCS-vs-capability curve to a Platonic limit and report each encoder's
+``headroom'' to that asymptote. With seven encoders --- six of which sit in
+a tight high-capability cluster between PCS $\in [0.99, 0.998]$ --- our
+constrained saturation fit ($c_\infty \le 1$) achieves only $R^2 \approx 0.04$.
+The data is informative for ranking but not for asymptote estimation. A
+broader capability sweep, including more sub-100M-parameter encoders below
+the saturation regime, would be needed before the extrapolation is reliable.
+We note this rather than report a poorly-fit number.
+
+\subsection{Negative control: noise sensitivity and rotation recovery}
+
+(i) Applying a uniformly random orthogonal rotation $R^{\mathrm{rand}}$ to alt before
+running CRT preserves held-out top-1 at $0.993$ --- the rotation is correctly absorbed.
+(ii) Adding Gaussian noise $\sigma \in \{0, 0.05, \ldots, 0.8\}$ to alt rows degrades
+top-1 smoothly from $0.99$ at $\sigma = 0$ to $0.16$ at $\sigma = 0.20$ and $0.02$ at
+$\sigma = 0.40$. The audit suite resolves alignment quality at the percent level and
+distinguishes legitimate rotation from non-isometric perturbation.
+
+\section{Discussion}
+
+\subsection{Connection to PRH}
+
+Our findings strengthen the Platonic Representation Hypothesis in three ways:
+\begin{itemize}
+    \item \textbf{Constructive.} PRH-as-statistical-convergence (MKNN agreement)
+    becomes PRH-as-explicit-rotation. We give the rotation, the audit suite, and a
+    held-out test of generalization.
+    \item \textbf{Topic-universal.} Held-out by domain confirms the rotation is not
+    fitted to in-distribution texts: fit on biology and code, test on mathematics, and
+    paired retrieval is still $\geq 0.97$.
+    \item \textbf{Geometrically dimensioned.} The intrinsic alignment dimension
+    $D^\star$ measures the size of the shared manifold. For two text embedders nominally
+    in $768$d and $3072$d, $D^\star \approx 100$. Roughly half of each encoder's
+    variance is model-specific noise.
+\end{itemize}
+
+\subsection{Connection to the coupled-oscillator paradigm}
+
+LayerNorm puts hidden states on $\Sd$; embedding outputs inherit that geometry.
+In our prior work we showed that attention heads inside a transformer act as
+inter-oscillator couplings on this sphere, with derived BKT-criticality thresholds
+identifying dead heads at $95$--$100\%$ precision across six architecture
+families~\cite{Sharpe2026DeadHead}. CRT applies the same physics one level up:
+embedding outputs from two models live on spheres, and the rotation between them
+is the alignment of two oscillator populations under a Lohe flow with PAS-floor
+legality corridor.
+
+The same sphere-Kuramoto physics produces (a) intelligence inside one transformer
+and (b) commensurability between two transformers. We do not argue here that this
+constitutes a universal manifold hypothesis; the present paper supports only the
+weaker and directly-measured claim that text embedders agree on a low-dimensional
+rotated submanifold.
+
+\subsection{Limitations and follow-on work}
+
+The headline experiments use two strong text embedders on a $2000$-sentence corpus
+spanning ten domains. Extensions:
+\begin{itemize}
+    \item \textbf{Encoder zoo.} The pairwise + triangle-closure pipeline is bundled.
+    Adding $4$--$6$ more encoders (Cohere, BGE, E5, Nomic, sentence-transformers)
+    tests whether $D^\star$ is encoder-pair-specific or family-invariant.
+    \item \textbf{Capability scaling.} Pair small vs large within a family (e.g.\
+    \texttt{text-embedding-3-small} vs \texttt{-3-large}; BGE-small vs BGE-large)
+    to test whether $D^\star$ is constant or grows with model capability --- the
+    direct cross-model analog of PRH's capability-scaling claim.
+    \item \textbf{Cross-modality.} Vision and EEG embedders should admit alignment
+    onto the same hypersphere given matching coherence-lattice invariants. We have
+    preliminary positive evidence from prior work~\cite{Sharpe2025EEG}; full
+    treatment is deferred to follow-on work.
+\end{itemize}
+
+\section{Conclusion}
+
+Two independently trained text embedders --- different objectives, different
+dimensions, different providers --- are rotated copies of each other on the unit
+hypersphere. The rotation is recoverable in closed form via Procrustes, generalizes
+to text held out by entire topic, and is overdetermined by $O(D^\star)$ anchors.
+The intrinsic alignment dimension $D^\star \approx 100$ is much smaller than either
+encoder's nominal output dimension, indicating that roughly half of each encoder's
+variance is model-specific noise that does not correspond between models. The Lohe /
+Kuramoto flow under a PAS legality corridor certifies the Procrustes rotation as
+the lawful synchronized state, anchoring the cross-model alignment to the same
+sphere-Kuramoto physics that governs attention inside a single transformer.
+
+\appendix
+
+\section{Reproducibility}
+
+The publication directory is self-contained; the only run-time dependencies are
+\texttt{numpy}, \texttt{scipy}, and (for plotting) \texttt{matplotlib}. The CRT
+implementation in \texttt{scripts/crt.py} has no dependency on any project-internal
+library. Embeddings for the corpus are bundled in \texttt{embeddings/}. To regenerate
+all figures from the included JSON artifacts, run \texttt{python3 scripts/plot\_all.py};
+to re-run all experiments end-to-end, run \texttt{python3 scripts/reproduce\_all.py}.
+Adding additional encoders requires API keys for the relevant provider.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}

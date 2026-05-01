@@ -1,0 +1,179 @@
+{
+  "config": {
+    "ref": null,
+    "alt": null,
+    "D": 20,
+    "floors": [
+      0.0,
+      0.3,
+      0.5,
+      0.7,
+      0.85,
+      0.95
+    ],
+    "steps": 300,
+    "seed": 0,
+    "out": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/papers/publication/platonic_rotation/data/pas_floor_ablation.json"
+  },
+  "ref": "gemini-embedding-001",
+  "alt": "openai-text-embedding-3-large",
+  "pas_initial_ref": 0.020297877230818943,
+  "rows": [
+    {
+      "pas_floor": 0.0,
+      "telemetry": {
+        "steps_accepted": 70,
+        "backtracks": 9,
+        "final_energy": 1.999999962706437e-09,
+        "final_pas": 0.034034394411481844
+      },
+      "held": {
+        "n": 600,
+        "xspace_diag_cos": 0.7892047926605621,
+        "xspace_top1": 0.58,
+        "xspace_mrr10": 0.7179087301587301,
+        "xspace_residual": 0.14518788012070355,
+        "mknn_at_10": 0.6366666666666666,
+        "corr_angle_ref_alt": 0.7903742039451526,
+        "corr_angle_ref_aligned": 0.7903742039451523,
+        "corr_curv_ref_alt": 0.8644004405325983,
+        "corr_curv_ref_aligned": 0.8644004405325986,
+        "corr_pas_ref_alt": 0.8225117795285746,
+        "corr_pas_ref_aligned": 0.8225117795285743,
+        "corr_dist_ref_alt": 0.7618657092132627,
+        "corr_dist_ref_aligned": 0.7618657092132626,
+        "max_distortion": 0.45315429891981646
+      }
+    },
+    {
+      "pas_floor": 0.3,
+      "telemetry": {
+        "steps_accepted": 0,
+        "backtracks": 5,
+        "final_energy": 0.3557858677741675,
+        "final_pas": 0.018053100947631986
+      },
+      "held": {
+        "n": 600,
+        "xspace_diag_cos": 0.8363917917074302,
+        "xspace_top1": 0.6716666666666666,
+        "xspace_mrr10": 0.7848564814814815,
+        "xspace_residual": 0.12790942353578563,
+        "mknn_at_10": 0.6366666666666666,
+        "corr_angle_ref_alt": 0.7903742039451526,
+        "corr_angle_ref_aligned": 0.7903742039451526,
+        "corr_curv_ref_alt": 0.8644004405325983,
+        "corr_curv_ref_aligned": 0.8644004405325985,
+        "corr_pas_ref_alt": 0.8225117795285746,
+        "corr_pas_ref_aligned": 0.8225117795285746,
+        "corr_dist_ref_alt": 0.7618657092132627,
+        "corr_dist_ref_aligned": 0.7618657092132627,
+        "max_distortion": 0.45315429891981623
+      }
+    },
+    {
+      "pas_floor": 0.5,
+      "telemetry": {
+        "steps_accepted": 0,
+        "backtracks": 5,
+        "final_energy": 0.3557858677741675,
+        "final_pas": 0.018053100947631986
+      },
+      "held": {
+        "n": 600,
+        "xspace_diag_cos": 0.8363917917074302,
+        "xspace_top1": 0.6716666666666666,
+        "xspace_mrr10": 0.7848564814814815,
+        "xspace_residual": 0.12790942353578563,
+        "mknn_at_10": 0.6366666666666666,
+        "corr_angle_ref_alt": 0.7903742039451526,
+        "corr_angle_ref_aligned": 0.7903742039451526,
+        "corr_curv_ref_alt": 0.8644004405325983,
+        "corr_curv_ref_aligned": 0.8644004405325985,
+        "corr_pas_ref_alt": 0.8225117795285746,
+        "corr_pas_ref_aligned": 0.8225117795285746,
+        "corr_dist_ref_alt": 0.7618657092132627,
+        "corr_dist_ref_aligned": 0.7618657092132627,
+        "max_distortion": 0.45315429891981623
+      }
+    },
+    {
+      "pas_floor": 0.7,
+      "telemetry": {
+        "steps_accepted": 0,
+        "backtracks": 5,
+        "final_energy": 0.3557858677741675,
+        "final_pas": 0.018053100947631986
+      },
+      "held": {
+        "n": 600,
+        "xspace_diag_cos": 0.8363917917074302,
+        "xspace_top1": 0.6716666666666666,
+        "xspace_mrr10": 0.7848564814814815,
+        "xspace_residual": 0.12790942353578563,
+        "mknn_at_10": 0.6366666666666666,
+        "corr_angle_ref_alt": 0.7903742039451526,
+        "corr_angle_ref_aligned": 0.7903742039451526,
+        "corr_curv_ref_alt": 0.8644004405325983,
+        "corr_curv_ref_aligned": 0.8644004405325985,
+        "corr_pas_ref_alt": 0.8225117795285746,
+        "corr_pas_ref_aligned": 0.8225117795285746,
+        "corr_dist_ref_alt": 0.7618657092132627,
+        "corr_dist_ref_aligned": 0.7618657092132627,
+        "max_distortion": 0.45315429891981623
+      }
+    },
+    {
+      "pas_floor": 0.85,
+      "telemetry": {
+        "steps_accepted": 0,
+        "backtracks": 5,
+        "final_energy": 0.3557858677741675,
+        "final_pas": 0.018053100947631986
+      },
+      "held": {
+        "n": 600,
+        "xspace_diag_cos": 0.8363917917074302,
+        "xspace_top1": 0.6716666666666666,
+        "xspace_mrr10": 0.7848564814814815,
+        "xspace_residual": 0.12790942353578563,
+        "mknn_at_10": 0.6366666666666666,
+        "corr_angle_ref_alt": 0.7903742039451526,
+        "corr_angle_ref_aligned": 0.7903742039451526,
+        "corr_curv_ref_alt": 0.8644004405325983,
+        "corr_curv_ref_aligned": 0.8644004405325985,
+        "corr_pas_ref_alt": 0.8225117795285746,
+        "corr_pas_ref_aligned": 0.8225117795285746,
+        "corr_dist_ref_alt": 0.7618657092132627,
+        "corr_dist_ref_aligned": 0.7618657092132627,
+        "max_distortion": 0.45315429891981623
+      }
+    },
+    {
+      "pas_floor": 0.95,
+      "telemetry": {
+        "steps_accepted": 0,
+        "backtracks": 5,
+        "final_energy": 0.3557858677741675,
+        "final_pas": 0.018053100947631986
+      },
+      "held": {
+        "n": 600,
+        "xspace_diag_cos": 0.8363917917074302,
+        "xspace_top1": 0.6716666666666666,
+        "xspace_mrr10": 0.7848564814814815,
+        "xspace_residual": 0.12790942353578563,
+        "mknn_at_10": 0.6366666666666666,
+        "corr_angle_ref_alt": 0.7903742039451526,
+        "corr_angle_ref_aligned": 0.7903742039451526,
+        "corr_curv_ref_alt": 0.8644004405325983,
+        "corr_curv_ref_aligned": 0.8644004405325985,
+        "corr_pas_ref_alt": 0.8225117795285746,
+        "corr_pas_ref_aligned": 0.8225117795285746,
+        "corr_dist_ref_alt": 0.7618657092132627,
+        "corr_dist_ref_aligned": 0.7618657092132627,
+        "max_distortion": 0.45315429891981623
+      }
+    }
+  ]
+}
